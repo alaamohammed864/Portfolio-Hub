@@ -45,6 +45,7 @@ export function AdminSyncModal({
   const isAr = lang === 'ar';
   const [authToken, setAuthToken] = useState('');
   const [needsBootstrap, setNeedsBootstrap] = useState(false);
+  const [configurationRequired, setConfigurationRequired] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(false);
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
@@ -63,8 +64,9 @@ export function AdminSyncModal({
     setCheckingAuth(true);
     fetch('/api/admin')
       .then((res) => res.json())
-      .then((data: { needsBootstrap?: boolean }) => {
+      .then((data: { needsBootstrap?: boolean; configurationRequired?: boolean }) => {
         setNeedsBootstrap(Boolean(data.needsBootstrap));
+        setConfigurationRequired(Boolean(data.configurationRequired));
       })
       .catch(() => {
         setAuthError(isAr ? 'تعذر التحقق من حالة الإدارة.' : 'Failed checking admin status.');
@@ -209,6 +211,12 @@ export function AdminSyncModal({
 
         {checkingAuth ? (
           <div className="mt-5 h-20 animate-pulse rounded-xl bg-slate-100 dark:bg-[#0a2038]" />
+        ) : configurationRequired ? (
+          <div className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-300">
+            {isAr
+              ? 'يجب ضبط المتغير ADMIN_PASSWORD في إعدادات البيئة على Vercel لتفعيل المزامنة من المتصفح.'
+              : 'Set ADMIN_PASSWORD in Vercel Environment Variables to enable admin sync.'}
+          </div>
         ) : !authToken ? (
           <form onSubmit={handleLogin} className="mt-5 space-y-4">
             {needsBootstrap && (

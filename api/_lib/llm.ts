@@ -141,6 +141,7 @@ async function generateWithAnthropic(prompt: string, isRetry: boolean): Promise<
       'x-api-key': apiKey,
       'anthropic-version': '2023-06-01',
     },
+    signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({
       model: process.env.ANTHROPIC_MODEL?.trim() || 'claude-3-5-sonnet-latest',
       max_tokens: 1024,
@@ -156,7 +157,8 @@ async function generateWithAnthropic(prompt: string, isRetry: boolean): Promise<
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Anthropic API error (${res.status}): ${errText.slice(0, 200)}`);
+    console.error(`[llm] Anthropic API error (${res.status}):`, errText.slice(0, 200));
+    throw new Error(`Anthropic API request failed (${res.status})`);
   }
 
   const json = (await res.json()) as {

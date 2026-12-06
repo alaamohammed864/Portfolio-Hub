@@ -362,16 +362,32 @@ function MotifArtwork({
   }
 }
 
+function getSafeImageUrl(url: string | undefined): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.includes('..')) return '';
+  if (trimmed.startsWith('/api/cover?slug=') || trimmed.startsWith('/src/assets/')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' ? parsed.toString() : '';
+  } catch {
+    return '';
+  }
+}
+
 export function ProjectVisual({ project, size = 'card' }: ProjectVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const isThumb = size === 'thumb';
   const spec = resolveVisualSpec(project);
+  const safeImageUrl = getSafeImageUrl(project.imageUrl);
 
-  if (project.imageUrl && !imgFailed) {
+  if (safeImageUrl && !imgFailed) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#071122]">
         <img
-          src={project.imageUrl}
+          src={safeImageUrl}
           alt={project.title}
           referrerPolicy="no-referrer"
           loading="lazy"

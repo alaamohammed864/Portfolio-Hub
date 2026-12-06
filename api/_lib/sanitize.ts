@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {
   ALLOWED_CATEGORIES,
   VISUAL_MOTIFS,
@@ -37,6 +38,77 @@ export function sanitizeHttpUrl(input: unknown): string {
   } catch {
     return '';
   }
+}
+
+/**
+ * Validate project image URLs: allows safe relative cover/asset routes or https:// URLs only.
+ */
+export function sanitizeImageUrl(input: unknown): string {
+  if (typeof input !== 'string') return '';
+  const trimmed = input.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/api/cover?slug=') || trimmed.startsWith('/src/assets/')) {
+    return trimmed.includes('..') ? '' : trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) {
+      return parsed.toString();
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Verify that an upstream Blob URL uses HTTPS and belongs to Vercel Blob Storage domains.
+ */
+export function isTrustedVercelBlobUrl(input: unknown): boolean {
+  if (typeof input !== 'string') return false;
+  try {
+    const parsed = new URL(input.trim());
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      return false;
+    }
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host.endsWith('.blob.vercel-storage.com') ||
+      host.endsWith('.public.blob.vercel-storage.com') ||
+      host.endsWith('.vercel-storage.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Resolve a relative filename safely inside baseDir, returning null on any traversal attempt.
+ */
+export function resolveConfinedPath(baseDir: string, filename: string): string | null {
+  if (!filename || filename.includes('\0') || filename.includes('/') || filename.includes('\\')) {
+    return null;
+  }
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, filename);
+  if (!resolvedTarget.startsWith(`${resolvedBase}${path.sep}`)) {
+    return null;
+  }
+  return resolvedTarget;
+}
+
+/**
+ * Remove filesystem paths, tokens, or stack lines from error messages returned to callers.
+ */
+export function sanitizeErrorForClient(err: unknown, fallback = 'Operation failed'): string {
+  const raw = err instanceof Error ? err.message : typeof err === 'string' ? err : '';
+  if (!raw) return fallback;
+  const scrubbed = raw
+    .replace(/([A-Za-z]:)?[\\/][^\s:)]+/g, '[path]')
+    .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, '$1[redacted]')
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
+  return scrubbed.slice(0, 140) || fallback;
 }
 
 /**

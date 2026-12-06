@@ -3,6 +3,7 @@ import { isSyncRequestAuthorized } from './_lib/auth';
 import { collectRepoContext, fetchPublicGitHubRepos } from './_lib/github';
 import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
 import { summarizeRepository } from './_lib/llm';
+import { sanitizeErrorForClient } from './_lib/sanitize';
 import { loadStoredProjects, saveStoredProjects } from './_lib/storage';
 import type { ProjectRecord, SyncRunResult } from './_lib/types';
 import { fetchVercelLiveUrls, type VercelLinkedProjectInfo } from './_lib/vercel';
@@ -19,7 +20,7 @@ function deriveVercelDashboardUrl(liveUrl: string, existingUrl?: string): string
     try {
       const host = new URL(liveUrl).hostname;
       const slug = host.replace(/\.vercel\.app$/i, '');
-      if (slug) return `${DEFAULT_VERCEL_PROJECTS_BASE}/${slug}`;
+      if (slug) return `${DEFAULT_VERCEL_PROJECTS_BASE}/${encodeURIComponent(slug)}`;
     } catch {
       // ignore invalid URL
     }
@@ -28,6 +29,10 @@ function deriveVercelDashboardUrl(liveUrl: string, existingUrl?: string): string
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
   if (req.method !== 'GET' && req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -48,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       fetchVercelLiveUrls().catch((err) => {
         const msg = err instanceof Error ? err.message : String(err);
         console.warn('[api/sync] Vercel API warning:', msg);
-        errors.push(`Vercel API: ${msg}`);
+        errors.push(`Vercel API: ${sanitizeErrorForClient(err, 'Upstream fetch warning')}`);
         return new Map<string, VercelLinkedProjectInfo>();
       }),
     ]);
@@ -201,7 +206,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         console.error(`[api/sync] Failed summarizing ${repo.name}:`, msg);
-        errors.push(`${repo.name}: ${msg}`);
+        errors.push(`${repo.name}: ${sanitizeErrorForClient(err, 'Summarization failed')}`);
         pendingCount += 1;
 
         if (existing) {
@@ -269,8 +274,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     console.error('[api/sync] Fatal sync error:', msg);
     return res.status(500).json({
       ok: false,
-      error: 'فشلت عملية المزامنة.',
-      details: msg,
+      error: 'فشلت عملية المزامنة. يرجى مراجعة سجلات الخادم وإعدادات المفاتيح.',
     });
   }
 }

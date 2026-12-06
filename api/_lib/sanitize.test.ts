@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import test from 'node:test';
 import {
   buildRepoCoverPrompt,
+  isTrustedVercelBlobUrl,
   normalizeCategory,
   parseAndValidateSummary,
+  resolveConfinedPath,
   sanitizeCoverSlug,
+  sanitizeErrorForClient,
   sanitizeHttpUrl,
+  sanitizeImageUrl,
   sanitizePlainText,
 } from './sanitize';
 
@@ -17,6 +22,34 @@ test('sanitizePlainText strips HTML tags and control characters', () => {
 test('sanitizeHttpUrl accepts http/https and rejects unsafe schemes', () => {
   assert.equal(sanitizeHttpUrl('https://github.com/alaamohammed864'), 'https://github.com/alaamohammed864');
   assert.equal(sanitizeHttpUrl('javascript:alert(1)'), '');
+});
+
+test('sanitizeImageUrl permits relative safe paths and https URLs only', () => {
+  assert.equal(sanitizeImageUrl('/api/cover?slug=refinery-v3'), '/api/cover?slug=refinery-v3');
+  assert.equal(sanitizeImageUrl('/src/assets/images/demo.jpg'), '/src/assets/images/demo.jpg');
+  assert.equal(sanitizeImageUrl('https://abc.public.blob.vercel-storage.com/covers/a.png'), 'https://abc.public.blob.vercel-storage.com/covers/a.png');
+  assert.equal(sanitizeImageUrl('http://insecure.example.com/a.png'), '');
+  assert.equal(sanitizeImageUrl('javascript:alert(1)'), '');
+  assert.equal(sanitizeImageUrl('/api/cover?slug=../../etc/passwd'), '');
+});
+
+test('isTrustedVercelBlobUrl accepts official Vercel Blob domains and rejects SSRF targets', () => {
+  assert.equal(isTrustedVercelBlobUrl('https://xyz.public.blob.vercel-storage.com/projects.json'), true);
+  assert.equal(isTrustedVercelBlobUrl('http://169.254.169.254/latest/meta-data/'), false);
+  assert.equal(isTrustedVercelBlobUrl('https://evil.example.com/blob.vercel-storage.com'), false);
+});
+
+test('resolveConfinedPath confines paths within base directory', () => {
+  const base = path.resolve(process.cwd(), '.data', 'covers');
+  assert.ok(resolveConfinedPath(base, 'refinery.png')?.startsWith(base + path.sep));
+  assert.equal(resolveConfinedPath(base, '../admin.cache.json'), null);
+  assert.equal(resolveConfinedPath(base, 'sub/file.png'), null);
+});
+
+test('sanitizeErrorForClient removes filesystem paths and bearer tokens', () => {
+  const msg = sanitizeErrorForClient(new Error('Failed /app/applet/.data/secret with Bearer abc123secret'));
+  assert.ok(!msg.includes('/app/applet'));
+  assert.ok(!msg.includes('abc123secret'));
 });
 
 test('sanitizeCoverSlug neutralizes path traversal and normalizes slugs', () => {

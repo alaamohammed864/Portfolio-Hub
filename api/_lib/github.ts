@@ -61,7 +61,10 @@ async function fetchGitHubWithRetry(url: string, maxRetries = 3): Promise<Respon
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
-      const res = await fetch(url, { headers: getGitHubHeaders() });
+      const res = await fetch(url, {
+        headers: getGitHubHeaders(),
+        signal: AbortSignal.timeout(15_000),
+      });
 
       // Handle GitHub rate limits (403/429) cleanly
       if (res.status === 403 || res.status === 429) {

@@ -81,6 +81,7 @@ export async function fetchVercelLiveUrls(): Promise<Map<string, VercelLinkedPro
         Authorization: `Bearer ${token}`,
         Accept: 'application/json',
       },
+      signal: AbortSignal.timeout(15_000),
     });
 
     if (!res.ok) {

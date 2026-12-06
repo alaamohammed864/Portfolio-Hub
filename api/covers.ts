@@ -1,11 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { isSyncRequestAuthorized } from './_lib/auth';
 import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
+import { sanitizeErrorForClient } from './_lib/sanitize';
 import { loadStoredProjects, saveStoredProjects } from './_lib/storage';
 
 const MAX_COVERS_PER_BATCH = 6;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -39,7 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         generatedNow += 1;
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-        errors.push(`${proj.slug}: ${msg}`);
+        errors.push(`${proj.slug}: ${sanitizeErrorForClient(err, 'Image generation failed')}`);
         remainingMissing += 1;
         if (isQuotaOrPaidKeyError(msg)) {
           quotaBlocked = true;
@@ -66,7 +71,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         : `تم توليد ${generatedNow} صورة بالذكاء الاصطناعي وتبقى ${remainingMissing} مستودعاً.`,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return res.status(500).json({ ok: false, error: msg });
+    console.error('[api/covers] Failed batch cover generation:', err);
+    return res.status(500).json({
+      ok: false,
+      error: 'تعذر إكمال توليد الصور على الخادم.',
+    });
   }
 }

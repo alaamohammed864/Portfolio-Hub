@@ -8,7 +8,12 @@ import {defineConfig, type Plugin} from 'vite';
 
 dotenv.config({ quiet: true });
 
+const ALLOWED_API_ROUTES = new Set(['admin', 'projects', 'sync', 'cover', 'covers']);
+const MAX_LOCAL_BODY_BYTES = 64 * 1024;
+
 function localVercelApiPlugin(): Plugin {
+  const apiRootDir = path.resolve(__dirname, 'api');
+
   return {
     name: 'local-vercel-api',
     configureServer(server) {
@@ -18,31 +23,52 @@ function localVercelApiPlugin(): Plugin {
           return next();
         }
 
-        const routeName = urlPath.replace(/^\/api\//, '').replace(/[^a-zA-Z0-9_-]/g, '');
-        const modulePath = `/api/${routeName}.ts`;
-        const absFile = path.resolve(__dirname, 'api', `${routeName}.ts`);
-
-        if (!routeName || !fs.existsSync(absFile)) {
+        const rawRoute = urlPath.slice('/api/'.length);
+        if (!ALLOWED_API_ROUTES.has(rawRoute)) {
           res.statusCode = 404;
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.end(JSON.stringify({ error: 'API route not found' }));
+          return;
+        }
+
+        const modulePath = `/api/${rawRoute}.ts`;
+        const absFile = path.resolve(apiRootDir, `${rawRoute}.ts`);
+
+        if (!absFile.startsWith(`${apiRootDir}${path.sep}`) || !fs.existsSync(absFile)) {
+          res.statusCode = 404;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
           res.end(JSON.stringify({ error: 'API route not found' }));
           return;
         }
 
         try {
-          // Parse JSON body for POST/PUT/PATCH requests
+          // Parse JSON body for POST/PUT/PATCH requests with strict 64KB cap
           let parsedBody: unknown = undefined;
           if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH') {
             const chunks: Buffer[] = [];
+            let totalBytes = 0;
             for await (const chunk of req) {
-              chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+              const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+              totalBytes += buf.length;
+              if (totalBytes > MAX_LOCAL_BODY_BYTES) {
+                res.statusCode = 413;
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.end(JSON.stringify({ error: 'Payload too large' }));
+                return;
+              }
+              chunks.push(buf);
             }
             const raw = Buffer.concat(chunks).toString('utf8').trim();
             if (raw) {
               try {
                 parsedBody = JSON.parse(raw);
               } catch {
-                parsedBody = raw;
+                res.statusCode = 400;
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.end(JSON.stringify({ error: 'Invalid JSON request body' }));
+                return;
               }
             }
           }

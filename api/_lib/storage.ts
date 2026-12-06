@@ -1,7 +1,12 @@
 import { list, put } from '@vercel/blob';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { sanitizeHttpUrl, sanitizePlainText } from './sanitize';
+import {
+  isTrustedVercelBlobUrl,
+  sanitizeHttpUrl,
+  sanitizeImageUrl,
+  sanitizePlainText,
+} from './sanitize';
 import {
   ALLOWED_CATEGORIES,
   type ManualProjectEntry,
@@ -11,7 +16,6 @@ import {
 } from './types';
 
 const BLOB_PROJECTS_PATH = 'projects.json';
-const BLOB_ADMIN_PATH = 'admin-config.json';
 const LOCAL_CACHE_DIR = path.resolve(process.cwd(), '.data');
 const LOCAL_CACHE_FILE = path.join(LOCAL_CACHE_DIR, 'projects.cache.json');
 const LOCAL_ADMIN_FILE = path.join(LOCAL_CACHE_DIR, 'admin.cache.json');
@@ -25,6 +29,18 @@ function hasBlobToken(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
 }
 
+function sanitizeLoadedProject(raw: ProjectRecord): ProjectRecord {
+  const imageUrl = sanitizeImageUrl(raw.imageUrl);
+  const vercelProjectUrl = sanitizeHttpUrl(raw.vercelProjectUrl);
+  return {
+    ...raw,
+    repoUrl: sanitizeHttpUrl(raw.repoUrl),
+    liveUrl: sanitizeHttpUrl(raw.liveUrl),
+    ...(vercelProjectUrl ? { vercelProjectUrl } : {}),
+    ...(imageUrl ? { imageUrl } : {}),
+  };
+}
+
 /**
  * Read static fallback seed projects from data/projects.seed.json.
  */
@@ -35,7 +51,7 @@ export async function readSeedProjects(): Promise<ProjectsPayload> {
   return {
     updated: parsed.updated || new Date().toISOString(),
     pendingCount: Number(parsed.pendingCount || 0),
-    projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+    projects: Array.isArray(parsed.projects) ? parsed.projects.map(sanitizeLoadedProject) : [],
   };
 }
 
@@ -61,12 +77,23 @@ export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; 
     try {
       const { blobs } = await list({ prefix: BLOB_PROJECTS_PATH, limit: 10 });
       const exactBlob = blobs.find((b) => b.pathname === BLOB_PROJECTS_PATH) || blobs[0];
-      if (exactBlob?.url) {
-        const res = await fetch(exactBlob.url, { cache: 'no-store' });
+      if (exactBlob?.url && isTrustedVercelBlobUrl(exactBlob.url)) {
+        const res = await fetch(exactBlob.url, {
+          cache: 'no-store',
+          redirect: 'error',
+          signal: AbortSignal.timeout(10_000),
+        });
         if (res.ok) {
           const data = (await res.json()) as ProjectsPayload;
           if (data && Array.isArray(data.projects)) {
-            return { payload: data, source: 'blob' };
+            return {
+              payload: {
+                updated: data.updated || new Date().toISOString(),
+                pendingCount: Number(data.pendingCount || 0),
+                projects: data.projects.map(sanitizeLoadedProject),
+              },
+              source: 'blob',
+            };
           }
         }
       }
@@ -79,7 +106,14 @@ export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; 
     const localRaw = await fs.readFile(LOCAL_CACHE_FILE, 'utf8');
     const localParsed = JSON.parse(localRaw) as ProjectsPayload;
     if (localParsed && Array.isArray(localParsed.projects)) {
-      return { payload: localParsed, source: 'local' };
+      return {
+        payload: {
+          updated: localParsed.updated || new Date().toISOString(),
+          pendingCount: Number(localParsed.pendingCount || 0),
+          projects: localParsed.projects.map(sanitizeLoadedProject),
+        },
+        source: 'local',
+      };
     }
   } catch {
     // Local cache does not exist yet
@@ -105,8 +139,8 @@ export async function saveStoredProjects(payload: ProjectsPayload): Promise<'blo
     return 'blob';
   }
 
-  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true });
-  await fs.writeFile(LOCAL_CACHE_FILE, serialized, 'utf8');
+  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true, mode: 0o700 });
+  await fs.writeFile(LOCAL_CACHE_FILE, serialized, { encoding: 'utf8', mode: 0o600 });
   return 'local';
 }
 
@@ -128,7 +162,7 @@ export function mergeManualProjects(
   baseProjects: ProjectRecord[],
   manualEntries: ManualProjectEntry[]
 ): ProjectRecord[] {
-  const result = baseProjects.map((p) => ({ ...p }));
+  const result = baseProjects.map((p) => sanitizeLoadedProject({ ...p }));
 
   for (let idx = 0; idx < manualEntries.length; idx++) {
     const entry = manualEntries[idx];
@@ -155,7 +189,7 @@ export function mergeManualProjects(
     if (effectiveLive.includes('.vercel.app')) {
       try {
         const sub = new URL(effectiveLive).hostname.replace(/\.vercel\.app$/i, '');
-        if (sub) derivedVercelUrl = `https://vercel.com/alaamohammed864s-projects/${sub}`;
+        if (sub) derivedVercelUrl = `https://vercel.com/alaamohammed864s-projects/${encodeURIComponent(sub)}`;
       } catch {
         // ignore invalid url
       }
@@ -236,44 +270,28 @@ export function mergeManualProjects(
 }
 
 /**
- * Load optional first-run admin credential hash when ADMIN_PASSWORD env var is not configured.
+ * Load local-only preview admin credential hash when ADMIN_PASSWORD env var is not configured.
+ * Never reads credentials from public Blob storage.
  */
 export async function loadAdminConfig(): Promise<AdminConfigRecord | null> {
-  if (hasBlobToken()) {
-    try {
-      const { blobs } = await list({ prefix: BLOB_ADMIN_PATH, limit: 5 });
-      const exactBlob = blobs.find((b) => b.pathname === BLOB_ADMIN_PATH) || blobs[0];
-      if (exactBlob?.url) {
-        const res = await fetch(exactBlob.url, { cache: 'no-store' });
-        if (res.ok) {
-          return (await res.json()) as AdminConfigRecord;
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }
-
   try {
     const raw = await fs.readFile(LOCAL_ADMIN_FILE, 'utf8');
-    return JSON.parse(raw) as AdminConfigRecord;
+    const parsed = JSON.parse(raw) as AdminConfigRecord;
+    if (parsed && typeof parsed.passwordHash === 'string' && parsed.passwordHash.includes(':')) {
+      return parsed;
+    }
+    return null;
   } catch {
     return null;
   }
 }
 
+/**
+ * Save local-only preview admin credential hash with restricted 0o600 permissions.
+ * Refuses saving credential hashes to public Blob storage.
+ */
 export async function saveAdminConfig(config: AdminConfigRecord): Promise<void> {
   const serialized = JSON.stringify(config, null, 2);
-  if (hasBlobToken()) {
-    await put(BLOB_ADMIN_PATH, serialized, {
-      access: 'public',
-      contentType: 'application/json',
-      addRandomSuffix: false,
-      allowOverwrite: true,
-    });
-    return;
-  }
-
-  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true });
-  await fs.writeFile(LOCAL_ADMIN_FILE, serialized, 'utf8');
+  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true, mode: 0o700 });
+  await fs.writeFile(LOCAL_ADMIN_FILE, serialized, { encoding: 'utf8', mode: 0o600 });
 }

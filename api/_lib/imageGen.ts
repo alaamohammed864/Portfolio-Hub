@@ -2,7 +2,12 @@ import { GoogleGenAI } from '@google/genai';
 import { list, put } from '@vercel/blob';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { buildRepoCoverPrompt, sanitizeCoverSlug } from './sanitize';
+import {
+  buildRepoCoverPrompt,
+  isTrustedVercelBlobUrl,
+  resolveConfinedPath,
+  sanitizeCoverSlug,
+} from './sanitize';
 import type { ProjectRecord } from './types';
 
 const COVERS_DIR = path.resolve(process.cwd(), '.data', 'covers');
@@ -42,7 +47,7 @@ export function isQuotaOrPaidKeyError(message: string): boolean {
 }
 
 /**
- * Check if a locally cached cover exists on disk for a slug.
+ * Check if a locally cached cover exists on disk for a slug within COVERS_DIR.
  */
 export async function findLocalCoverFile(
   rawSlug: string
@@ -58,7 +63,8 @@ export async function findLocalCoverFile(
   ];
 
   for (const item of candidates) {
-    const abs = path.join(COVERS_DIR, `${safeSlug}.${item.ext}`);
+    const abs = resolveConfinedPath(COVERS_DIR, `${safeSlug}.${item.ext}`);
+    if (!abs) continue;
     try {
       await fs.access(abs);
       return { filePath: abs, contentType: item.mime };
@@ -70,7 +76,7 @@ export async function findLocalCoverFile(
 }
 
 /**
- * Find a persisted AI cover URL in Vercel Blob if configured.
+ * Find a persisted AI cover URL in Vercel Blob if configured and trusted.
  */
 export async function findBlobCoverUrl(rawSlug: string): Promise<string> {
   if (!process.env.BLOB_READ_WRITE_TOKEN?.trim()) return '';
@@ -79,7 +85,8 @@ export async function findBlobCoverUrl(rawSlug: string): Promise<string> {
 
   try {
     const { blobs } = await list({ prefix: `covers/${safeSlug}.`, limit: 4 });
-    return blobs[0]?.url || '';
+    const candidate = blobs[0]?.url || '';
+    return candidate && isTrustedVercelBlobUrl(candidate) ? candidate : '';
   } catch {
     return '';
   }
@@ -136,7 +143,12 @@ export async function generateAndSaveRepoCover(project: ProjectRecord): Promise<
     return blob.url;
   }
 
-  await fs.mkdir(COVERS_DIR, { recursive: true });
-  await fs.writeFile(path.join(COVERS_DIR, `${safeSlug}.${ext}`), buffer);
+  const targetPath = resolveConfinedPath(COVERS_DIR, `${safeSlug}.${ext}`);
+  if (!targetPath) {
+    throw new Error('Resolved cover path outside allowed cache directory.');
+  }
+
+  await fs.mkdir(COVERS_DIR, { recursive: true, mode: 0o700 });
+  await fs.writeFile(targetPath, buffer, { mode: 0o600 });
   return `/api/cover?slug=${encodeURIComponent(safeSlug)}`;
 }

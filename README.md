@@ -48,12 +48,31 @@
 | `GITHUB_TOKEN` | توكن GitHub (اختياري للمستودعات العامة، موصى به لرفع حد الطلبات) |
 | `VERCEL_TOKEN` | توكن Vercel API لقراءة المشاريع وروابط الإنتاج الحية |
 | `VERCEL_TEAM_ID` | معرف الفريق/الحساب في Vercel (`alaamohammed864s-projects` أو Team ID) |
+| `VERCEL_TEAM_SLUG` | معرّف slug لفريق Vercel في روابط لوحة المشروع (اختياري، الافتراضي `alaamohammed864s-projects`) |
 | `LLM_PROVIDER` | مزوّد التلخيص: `gemini` (افتراضي) أو `anthropic` |
-| `GEMINI_API_KEY` | مفتاح Google Gemini API |
+| `GEMINI_API_KEY` | مفتاح Google Gemini API (للنصوص والصور) |
 | `ANTHROPIC_API_KEY` | مفتاح Anthropic Claude (اختياري عند اختيار `anthropic`) |
+| `ANTHROPIC_MODEL` | اسم نموذج Claude عند تفعيل `anthropic` (اختياري) |
 | `BLOB_READ_WRITE_TOKEN` | توكن القراءة والكتابة لـ Vercel Blob |
-| `SYNC_SECRET` | مفتاح سري لحماية نقطة `/api/sync` عند الاستدعاء من GitHub Actions |
-| `ADMIN_PASSWORD` | كلمة مرور الدخول إلى صفحة `/admin` لتشغيل المزامنة يدوياً |
+| `SYNC_SECRET` | مفتاح سري لحماية نقطة `/api/sync` و`/api/covers` عند الاستدعاء من GitHub Actions |
+| `CRON_SECRET` | مفتاح Vercel Cron التلقائي (يرسله Vercel في ترويسة `Authorization: Bearer`) |
+| `ADMIN_PASSWORD` | كلمة مرور الدخول إلى `/admin` (إلزامي في بيئة الإنتاج على Vercel) |
+| `APP_URL` | رابط التطبيق العام (اختياري للروابط الوصفية) |
+
+---
+
+## البنية الأمنية والتوافق مع Google AI Studio وGitHub وVercel
+
+1. **فصل الواجهة العامة عن الخادم**:
+   - المجلد `src/` يحتوي حصراً على كود الواجهة العامة (React + TypeScript + Vite) ولا يحتوي على أي أسرار أو استيرادات من `api/`.
+   - المجلد `api/` (بما في ذلك `api/_lib/`) يعمل حصراً على الخادم كـ Vercel Serverless Functions ويقرأ المفاتيح عبر `process.env`.
+   - يُمنع استخدام بادئة `VITE_` لأي مفتاح سري أو توكن حتى لا يُضمَّن في حزمة المتصفح أثناء `vite build`.
+2. **التطوير الآمن داخل Google AI Studio**:
+   - أضف المفاتيح (مثل `GEMINI_API_KEY` و`GITHUB_TOKEN` و`VERCEL_TOKEN`) عبر لوحة **Secrets** في AI Studio أو `.env` المحلي فقط؛ فملف `.gitignore` يستبعد `.env*` ومجلد `.data/` تلقائياً.
+   - عند تعديل الواجهة في AI Studio لاحقاً، أبقِ جميع استدعاءات GitHub وVercel والذكاء الاصطناعي خلف `/api/*` ولا تنقل أي مفتاح إلى `src/`.
+3. **حماية التحديث والمزامنة مع GitHub وVercel**:
+   - عند مزامنة المستودع مع GitHub، احتفظ بملف `.gitignore` المحدّث وتحقّق من عدم رفع `.env` أو `.data/`.
+   - في الإنتاج على Vercel، اضبط `ADMIN_PASSWORD` و`SYNC_SECRET` (أو `CRON_SECRET`) في **Vercel Environment Variables**؛ إذ يرفض `/api/admin` التهيئة العامة التلقائية في الإنتاج إذا لم يُضبط `ADMIN_PASSWORD` ولا تُخزَّن أي بيانات اعتماد داخل Vercel Blob العام.
 
 ---
 
@@ -62,5 +81,5 @@
 1. **رفع المشروع إلى GitHub** باسم مستودع `portfolio-hub` تحت حساب `alaamohammed864`.
 2. **ربط المستودع بـ Vercel**: أنشئ مشروعاً جديداً في Vercel واختر مستودع `portfolio-hub` (سيكتشف `Vite` وإعدادات `vercel.json` تلقائياً).
 3. **تفعيل Vercel Blob**: من تبويب **Storage** في مشروع Vercel، أنشئ Blob Store واربطه بالمشروع ليُضاف `BLOB_READ_WRITE_TOKEN` تلقائياً.
-4. **إضافة متغيرات البيئة**: من **Settings → Environment Variables** أضف `GITHUB_TOKEN`، `VERCEL_TOKEN`، `VERCEL_TEAM_ID`، `GEMINI_API_KEY`، `SYNC_SECRET`، و`ADMIN_PASSWORD` (و`ANTHROPIC_API_KEY` إن رغبت)، ثم أضف `PORTFOLIO_URL` و`SYNC_SECRET` في **GitHub Repository Secrets** ليعمل الـ Workflow الساعي.
+4. **إضافة متغيرات البيئة**: من **Settings → Environment Variables** أضف `GITHUB_TOKEN`، `VERCEL_TOKEN`، `VERCEL_TEAM_ID`، `GEMINI_API_KEY`، `SYNC_SECRET`، `CRON_SECRET`، و`ADMIN_PASSWORD` (و`ANTHROPIC_API_KEY` إن رغبت)، ثم أضف `PORTFOLIO_URL` و`SYNC_SECRET` في **GitHub Repository Secrets** ليعمل الـ Workflow الساعي.
 5. **تشغيل أول Sync يدوياً**: افتح الرابط `/admin` في موقعك المنشور، سجّل الدخول بكلمة مرور `ADMIN_PASSWORD`، واضغط **"تحديث الآن"** (أو استدعِ `POST /api/sync` مع ترويسة `Authorization: Bearer <SYNC_SECRET>`).

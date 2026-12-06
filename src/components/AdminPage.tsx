@@ -34,6 +34,7 @@ interface CoversResponse {
 export default function AdminPage({ onBackHome, onSyncCompleted }: AdminPageProps) {
   const [authToken, setAuthToken] = useState<string>('');
   const [needsBootstrap, setNeedsBootstrap] = useState<boolean>(false);
+  const [configurationRequired, setConfigurationRequired] = useState<boolean>(false);
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true);
   const [password, setPassword] = useState<string>('');
   const [authError, setAuthError] = useState<string>('');
@@ -51,9 +52,10 @@ export default function AdminPage({ onBackHome, onSyncCompleted }: AdminPageProp
     let mounted = true;
     fetch('/api/admin')
       .then((res) => res.json())
-      .then((data: { needsBootstrap?: boolean }) => {
+      .then((data: { needsBootstrap?: boolean; configurationRequired?: boolean }) => {
         if (!mounted) return;
         setNeedsBootstrap(Boolean(data.needsBootstrap));
+        setConfigurationRequired(Boolean(data.configurationRequired));
       })
       .catch(() => {
         if (!mounted) return;
@@ -184,6 +186,10 @@ export default function AdminPage({ onBackHome, onSyncCompleted }: AdminPageProp
 
         {checkingAuth ? (
           <div className="mt-6 h-24 animate-pulse rounded-xl bg-slate-200/70 dark:bg-[#0a2038]" />
+        ) : configurationRequired ? (
+          <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-300">
+            يجب ضبط المتغير <code className="font-mono">ADMIN_PASSWORD</code> في إعدادات البيئة على Vercel لتفعيل لوحة الإدارة والمزامنة بشكل آمن.
+          </div>
         ) : !authToken ? (
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             {needsBootstrap && (
