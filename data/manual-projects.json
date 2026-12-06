@@ -1,0 +1,34 @@
+[
+  {
+    "title": "عدسة التشريح",
+    "purpose": "تطبيق ويب عربي تعليمي يعمل دون إنترنت على أندرويد",
+    "category": "تعليم",
+    "live": "",
+    "repo": "https://github.com/alaamohammed864/New-app-x-ray",
+    "tags": ["تعليم", "أندرويد", "بدون إنترنت", "xray-mirror-v3"]
+  },
+  {
+    "title": "التوأم الرقمي لمصفاة",
+    "purpose": "محاكاة ثلاثية الأبعاد بوضع WALK MODE",
+    "category": "محاكاة هندسية",
+    "live": "https://varnholt-refinery-digital-twin.vercel.app",
+    "repo": "https://github.com/alaamohammed864/varnholt-refinery-digital-twin",
+    "tags": ["Three.js", "Digital Twin", "WALK MODE", "varnholt-refinery-digital-twin"]
+  },
+  {
+    "title": "3d zme",
+    "purpose": "",
+    "category": "",
+    "live": "",
+    "repo": "",
+    "tags": []
+  },
+  {
+    "title": "yamamah station",
+    "purpose": "",
+    "category": "",
+    "live": "",
+    "repo": "",
+    "tags": []
+  }
+]

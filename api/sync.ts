@@ -1,0 +1,276 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { isSyncRequestAuthorized } from './_lib/auth';
+import { collectRepoContext, fetchPublicGitHubRepos } from './_lib/github';
+import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
+import { summarizeRepository } from './_lib/llm';
+import { loadStoredProjects, saveStoredProjects } from './_lib/storage';
+import type { ProjectRecord, SyncRunResult } from './_lib/types';
+import { fetchVercelLiveUrls, type VercelLinkedProjectInfo } from './_lib/vercel';
+
+const MAX_SUMMARIES_PER_RUN = 10;
+const MAX_AUTO_COVERS_PER_SYNC = 3;
+const GITHUB_USERNAME = 'alaamohammed864';
+const EXCLUDED_REPOS = ['portfolio-hub'];
+const DEFAULT_VERCEL_PROJECTS_BASE = 'https://vercel.com/alaamohammed864s-projects';
+
+function deriveVercelDashboardUrl(liveUrl: string, existingUrl?: string): string {
+  if (existingUrl) return existingUrl;
+  if (liveUrl.includes('.vercel.app')) {
+    try {
+      const host = new URL(liveUrl).hostname;
+      const slug = host.replace(/\.vercel\.app$/i, '');
+      if (slug) return `${DEFAULT_VERCEL_PROJECTS_BASE}/${slug}`;
+    } catch {
+      // ignore invalid URL
+    }
+  }
+  return '';
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (!isSyncRequestAuthorized(req)) {
+    return res.status(401).json({ error: 'Unauthorized: missing or invalid sync credentials.' });
+  }
+
+  const errors: string[] = [];
+
+  try {
+    console.info('[api/sync] Starting sync run...');
+
+    const [{ payload: previousPayload }, githubRepos, vercelMap] = await Promise.all([
+      loadStoredProjects(),
+      fetchPublicGitHubRepos(GITHUB_USERNAME, EXCLUDED_REPOS),
+      fetchVercelLiveUrls().catch((err) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn('[api/sync] Vercel API warning:', msg);
+        errors.push(`Vercel API: ${msg}`);
+        return new Map<string, VercelLinkedProjectInfo>();
+      }),
+    ]);
+
+    const existingBySlug = new Map<string, ProjectRecord>();
+    for (const proj of previousPayload.projects) {
+      if (proj.slug) {
+        existingBySlug.set(proj.slug.toLowerCase(), proj);
+      }
+    }
+
+    let summarizedNow = 0;
+    let reusedFromCache = 0;
+    let pendingCount = 0;
+    let vercelLinkedCount = 0;
+    let coversGeneratedNow = 0;
+    let coversQuotaBlocked = false;
+
+    const updatedProjects: ProjectRecord[] = [];
+
+    for (const repo of githubRepos) {
+      const slugKey = repo.name.toLowerCase();
+      const fullKey = repo.fullName.toLowerCase();
+      const vercelInfo = vercelMap.get(fullKey) || vercelMap.get(slugKey);
+      const vercelUrl = vercelInfo?.liveUrl || '';
+      const liveUrl = vercelUrl || repo.homepage || '';
+      const existing = existingBySlug.get(slugKey);
+      const vercelProjectUrl =
+        vercelInfo?.vercelProjectUrl || deriveVercelDashboardUrl(liveUrl, existing?.vercelProjectUrl);
+
+      if (vercelUrl || vercelProjectUrl) {
+        vercelLinkedCount += 1;
+      }
+
+      const isSamePush = Boolean(existing && existing.pushedAt === repo.pushedAt);
+      const hasValidSummary = Boolean(existing && existing.summarizedAt);
+
+      if (isSamePush && hasValidSummary && existing) {
+        reusedFromCache += 1;
+        let nextImageUrl = existing.imageUrl;
+        if (!nextImageUrl && !coversQuotaBlocked && coversGeneratedNow < MAX_AUTO_COVERS_PER_SYNC) {
+          try {
+            nextImageUrl = await generateAndSaveRepoCover(existing);
+            coversGeneratedNow += 1;
+          } catch (coverErr) {
+            const coverMsg = coverErr instanceof Error ? coverErr.message : String(coverErr);
+            if (isQuotaOrPaidKeyError(coverMsg)) {
+              coversQuotaBlocked = true;
+            }
+          }
+        }
+        updatedProjects.push({
+          ...existing,
+          stars: repo.stars,
+          language: repo.language,
+          repoUrl: repo.htmlUrl,
+          liveUrl,
+          vercelProjectUrl,
+          ...(nextImageUrl ? { imageUrl: nextImageUrl } : {}),
+          status: liveUrl ? 'منشور' : existing.status,
+        });
+        continue;
+      }
+
+      // Enforce batch cap of 10 LLM summarizations per run for idempotency and timeout safety
+      if (summarizedNow >= MAX_SUMMARIES_PER_RUN) {
+        pendingCount += 1;
+        if (existing) {
+          updatedProjects.push({
+            ...existing,
+            stars: repo.stars,
+            language: repo.language,
+            pushedAt: repo.pushedAt,
+            repoUrl: repo.htmlUrl,
+            liveUrl,
+            vercelProjectUrl,
+            status: liveUrl ? 'منشور' : existing.status,
+          });
+        } else {
+          updatedProjects.push({
+            id: `gh-${repo.id}`,
+            slug: repo.name,
+            source: 'github',
+            title: repo.name,
+            purpose: repo.description || 'مستودع عام على GitHub بانتظار التلخيص في الدفعة التالية.',
+            usage: '',
+            benefits: '',
+            features: [],
+            tech: [repo.language, ...repo.topics].filter(Boolean),
+            category: 'تجريبي',
+            status: liveUrl ? 'منشور' : 'قيد التلخيص',
+            language: repo.language,
+            stars: repo.stars,
+            pushedAt: repo.pushedAt,
+            repoUrl: repo.htmlUrl,
+            liveUrl,
+            vercelProjectUrl,
+            summarizedAt: null,
+          });
+        }
+        continue;
+      }
+
+      try {
+        console.info(`[api/sync] Summarizing (${summarizedNow + 1}/${MAX_SUMMARIES_PER_RUN}): ${repo.name}`);
+        const context = await collectRepoContext(repo);
+        const summary = await summarizeRepository(context);
+        summarizedNow += 1;
+
+        const nextRecord: ProjectRecord = {
+          id: `gh-${repo.id}`,
+          slug: repo.name,
+          source: 'github',
+          title: summary.title || repo.name,
+          purpose: summary.purpose,
+          usage: summary.usage,
+          benefits: summary.benefits,
+          features: summary.features,
+          tech: summary.tech.length > 0 ? summary.tech : [repo.language, ...repo.topics].filter(Boolean),
+          category: summary.category,
+          status: liveUrl ? 'منشور' : summary.status,
+          language: repo.language,
+          stars: repo.stars,
+          pushedAt: repo.pushedAt,
+          repoUrl: repo.htmlUrl,
+          liveUrl,
+          vercelProjectUrl,
+          ...(existing?.imageUrl ? { imageUrl: existing.imageUrl } : {}),
+          ...(summary.visualSpec
+            ? { visualSpec: summary.visualSpec }
+            : existing?.visualSpec
+              ? { visualSpec: existing.visualSpec }
+              : {}),
+          summarizedAt: new Date().toISOString(),
+        };
+
+        if (!nextRecord.imageUrl && !coversQuotaBlocked && coversGeneratedNow < MAX_AUTO_COVERS_PER_SYNC) {
+          try {
+            nextRecord.imageUrl = await generateAndSaveRepoCover(nextRecord);
+            coversGeneratedNow += 1;
+          } catch (coverErr) {
+            const coverMsg = coverErr instanceof Error ? coverErr.message : String(coverErr);
+            if (isQuotaOrPaidKeyError(coverMsg)) {
+              coversQuotaBlocked = true;
+            }
+          }
+        }
+
+        updatedProjects.push(nextRecord);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error(`[api/sync] Failed summarizing ${repo.name}:`, msg);
+        errors.push(`${repo.name}: ${msg}`);
+        pendingCount += 1;
+
+        if (existing) {
+          updatedProjects.push({
+            ...existing,
+            stars: repo.stars,
+            language: repo.language,
+            repoUrl: repo.htmlUrl,
+            liveUrl,
+            vercelProjectUrl,
+          });
+        } else {
+          updatedProjects.push({
+            id: `gh-${repo.id}`,
+            slug: repo.name,
+            source: 'github',
+            title: repo.name,
+            purpose: repo.description || 'تعذر توليد الملخص مؤقتاً وسيُعاد فحص المستودع في التشغيل التالي.',
+            usage: '',
+            benefits: '',
+            features: [],
+            tech: [repo.language, ...repo.topics].filter(Boolean),
+            category: 'تجريبي',
+            status: liveUrl ? 'منشور' : 'مستودع',
+            language: repo.language,
+            stars: repo.stars,
+            pushedAt: repo.pushedAt,
+            repoUrl: repo.htmlUrl,
+            liveUrl,
+            vercelProjectUrl,
+            summarizedAt: null,
+          });
+        }
+      }
+    }
+
+    const coversPendingCount = updatedProjects.filter((p) => !p.imageUrl).length;
+    const updated = new Date().toISOString();
+    const storageTarget = await saveStoredProjects({
+      updated,
+      pendingCount,
+      projects: updatedProjects,
+    });
+
+    console.info(
+      `[api/sync] Complete (${storageTarget}): total=${githubRepos.length}, summarized=${summarizedNow}, cached=${reusedFromCache}, pending=${pendingCount}, covers=${coversGeneratedNow}`
+    );
+
+    const result: SyncRunResult = {
+      ok: true,
+      updated,
+      totalGithubRepos: githubRepos.length,
+      vercelLinkedCount,
+      summarizedNow,
+      reusedFromCache,
+      pendingCount,
+      coversGeneratedNow,
+      coversPendingCount,
+      errors,
+    };
+
+    return res.status(200).json(result);
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error('[api/sync] Fatal sync error:', msg);
+    return res.status(500).json({
+      ok: false,
+      error: 'فشلت عملية المزامنة.',
+      details: msg,
+    });
+  }
+}

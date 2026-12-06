@@ -1,0 +1,6 @@
+{
+  "name": "Portfolio Hub — المهندس علاء محمد",
+  "description": "معرض أعمال مركزي باللغة العربية يجمع مستودعات GitHub ومشاريع Vercel الحية والمحاكاة الهندسية مع التلخيص الذكي والتحديث التلقائي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

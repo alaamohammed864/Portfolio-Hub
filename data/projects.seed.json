@@ -1,0 +1,2126 @@
+{
+  "updated": "2026-12-05T17:40:00.000Z",
+  "pendingCount": 4,
+  "projects": [
+    {
+      "id": "gh-1484810756",
+      "slug": "refinery-v3",
+      "source": "github",
+      "title": "محاكي مصفاة فارنهولت — P&ID وHMI",
+      "purpose": "منصة تدريبية متكاملة تجمع نموذج مصفاة ثلاثي الأبعاد مع شاشة تحكم P&ID/HMI ونظام إنذارات وموازنة كتل.",
+      "usage": "التنقل بين عرض P&ID والمجسم الثلاثي الأبعاد ومتابعة الإنذارات وإجراءات التشغيل القياسية.",
+      "benefits": "تدريب نوعي على قراءة مخططات P&ID والربط مع المعدات الحقيقية عبر المتصفح دون خطوات بناء.",
+      "features": [
+        "شاشة تحكم P&ID مرتبطة مباشرة بالنموذج ثلاثي الأبعاد",
+        "نظام إنذارات alarms.js وموازنة العمليات balance.js",
+        "عمل دون اتصال عبر Service Worker ودعم اللغتين"
+      ],
+      "tech": [
+        "JavaScript",
+        "P&ID/HMI",
+        "Three.js",
+        "PWA"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-05T15:21:31Z",
+      "repoUrl": "https://github.com/alaamohammed864/refinery-v3",
+      "liveUrl": "https://refinery-v3.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/refinery-v3",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "pid.html",
+          "js/alarms.js",
+          "js/link3d.js"
+        ],
+        "seed": 118
+      }
+    },
+    {
+      "id": "gh-1484384296",
+      "slug": "new-refinery",
+      "source": "github",
+      "title": "المصفاة الرقمية المحسّنة Meshopt",
+      "purpose": "نسخة محسّنة الأداء من التوأم الرقمي للمصفاة وشاشة P&ID باستخدام ضغط Meshopt ونسيج WebP فائق الخفة.",
+      "usage": "فتح المصفاة ثلاثية الأبعاد ومخطط P&ID بسرعة تحميل عالية على مختلف الشبكات والأجهزة.",
+      "benefits": "تقليص حجم الأصول الهندسية الثقيلة مع الحفاظ على دقة المجسمات الصناعية.",
+      "features": [
+        "3 مستويات ضغط GLB عبر Meshopt وWebP",
+        "تكامل صفحة pid.html مع النموذج ثلاثي الأبعاد",
+        "نشر ثابت سريع على Vercel"
+      ],
+      "tech": [
+        "HTML5",
+        "Meshopt",
+        "GLB",
+        "WebP"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-05T15:12:13Z",
+      "repoUrl": "https://github.com/alaamohammed864/new-refinery",
+      "liveUrl": "https://new-refinery.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/new-refinery",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#0EA5E9",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "pid.html",
+          "refinery-meshopt-webp.glb.gz"
+        ],
+        "seed": 147
+      }
+    },
+    {
+      "id": "gh-1481885923",
+      "slug": "varnholt-refinery-digital-twin",
+      "source": "github",
+      "title": "التوأم الرقمي لمصفاة فارنهولت",
+      "purpose": "بيئة محاكاة ثلاثية الأبعاد تفاعلية لمصفاة نفطية متكاملة بوضع التجول الحر Walk Mode وتحميل نماذج GLB المضغوطة.",
+      "usage": "استكشاف وحدات المصفاة ثلاثية الأبعاد وفحص خطوط الأنابيب والمعدات مباشرة عبر المتصفح.",
+      "benefits": "تدريب المهندسين والمشغلين على تخطيط المنشآت النفطية دون الحاجة لمحرك سطح مكتب ثقيل.",
+      "features": [
+        "عرض Three.js تفاعلي مع وضع Walk Mode",
+        "ضغط نماذج GLB مع نسيج WebP سريع التحميل",
+        "توزيع فوري عبر Vercel لسطح المكتب والجوال"
+      ],
+      "tech": [
+        "Three.js",
+        "WebGL",
+        "GLB",
+        "HTML5"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-05T06:22:22Z",
+      "repoUrl": "https://github.com/alaamohammed864/varnholt-refinery-digital-twin",
+      "liveUrl": "https://varnholt-refinery-digital-twin.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/varnholt-refinery-digital-twin",
+      "imageUrl": "/src/assets/images/hero_refinery_twin_1796491133144.jpg",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "index.html",
+          "refinery-v8.glb.gz"
+        ],
+        "seed": 101
+      }
+    },
+    {
+      "id": "gh-1482277111",
+      "slug": "full-app-iraq-training-",
+      "source": "github",
+      "title": "منصة التدريب والتعليم العراقية (Android)",
+      "purpose": "تطبيق أندرويد تعليمي بلغة Kotlin يضم فهرساً تعليمياً عراقياً متكاملاً ومساعداً ذكياً للطلاب والمدربين.",
+      "usage": "تصفح المناهج والدورات عبر فهرس iraqi_edu_catalog.json والتفاعل مع المعلم الذكي.",
+      "benefits": "رقمنة المحتوى التدريبي العراقي بواجهة Native سريعة مع دعم الحماية والتكامل الخلفي.",
+      "features": [
+        "فهرس تعليمي منظم iraqi_edu_catalog.json",
+        "خدمة AiTutorService للمساعدة الدراسية",
+        "معمارية Kotlin + Backend + Firebase AppCheck"
+      ],
+      "tech": [
+        "Kotlin",
+        "Android",
+        "Firebase",
+        "AI Tutor"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "Kotlin",
+      "stars": 0,
+      "pushedAt": "2026-12-03T15:19:12Z",
+      "repoUrl": "https://github.com/alaamohammed864/full-app-iraq-training-",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "edu-android",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "AiTutorService.kt",
+          "iraqi_edu_catalog.json"
+        ],
+        "seed": 805
+      }
+    },
+    {
+      "id": "gh-1481824077",
+      "slug": "-",
+      "source": "github",
+      "title": "التطبيق التعليمي التفاعلي — Kotlin",
+      "purpose": "حزمة تطبيق أندرويد تعليمي مع خلفية برمجية وهجرة عقود بيانات وفهرس تدريبي محلي للمقررات.",
+      "usage": "استعراض المساقات الدراسية والتفاعل مع المعلم الذكي عبر تطبيق الهاتف.",
+      "benefits": "توفير بيئة تعلم رقمية موجهة باللغة العربية للهواتف الذكية.",
+      "features": [
+        "نواة تطبيق أندرويد بلغة Kotlin",
+        "نظام استيعاب بيانات وخدمات تعليمية",
+        "تكامل المعلم الذكي وإدارة الجلسات"
+      ],
+      "tech": [
+        "Kotlin",
+        "Android",
+        "Compose",
+        "Backend"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "Kotlin",
+      "stars": 0,
+      "pushedAt": "2026-12-03T07:58:27Z",
+      "repoUrl": "https://github.com/alaamohammed864/-",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "edu-android",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "MainActivity.kt",
+          "CommonComponents.kt"
+        ],
+        "seed": 829
+      }
+    },
+    {
+      "id": "gh-1476851497",
+      "slug": "New-app-x-ray",
+      "source": "github",
+      "title": "عدسة التشريح والأشعة ثلاثية الأبعاد",
+      "purpose": "تطبيق أندرويد تعليمي متكامل للتشريح ثلاثي الأبعاد وتتبع معالم الوجه واليد والجسم باستخدام MediaPipe ونماذج GLB.",
+      "usage": "معاينة البنية التشريحية ثلاثية الأبعاد للرأس والهيكل وتتبع المعالم محلياً دون اتصال.",
+      "benefits": "توفير وسيلة تدريب طبية وتشريحية تفاعلية تعمل دون إنترنت على أجهزة أندرويد.",
+      "features": [
+        "تكامل نماذج MediaPipe لتتبع الوجه واليد والجسم",
+        "نماذج تشريحية ثلاثية الأبعاد بصيغة GLB",
+        "هيكلة Kotlin نظيفة تعمل دون اتصال"
+      ],
+      "tech": [
+        "Kotlin",
+        "Android",
+        "MediaPipe",
+        "GLB"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "Kotlin",
+      "stars": 0,
+      "pushedAt": "2026-11-29T17:32:54Z",
+      "repoUrl": "https://github.com/alaamohammed864/New-app-x-ray",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "imageUrl": "/src/assets/images/xray_anatomy_scan_1796492314482.jpg",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "face_landmarker.task",
+          "head_anatomy.glb"
+        ],
+        "seed": 309
+      }
+    },
+    {
+      "id": "gh-1471549112",
+      "slug": "1x-ray",
+      "source": "github",
+      "title": "تطبيق الأشعة والتشريح (النسخة الأولى)",
+      "purpose": "إصدار أندرويد مبني بلغة Kotlin لتجارب التصوير الطبي والتشريح مع تكامل سير عمل البناء التلقائي.",
+      "usage": "بناء واختبار واجهات عرض الصور الشعاعية والتشريحية على أندرويد.",
+      "benefits": "أساس برمجي مرن لتطوير أدوات التصوير الطبي المحمولة.",
+      "features": [
+        "معمارية Gradle وKotlin القياسية",
+        "سير عمل GitHub Actions للبناء الآلي",
+        "تهيئة أصول العرض الطبي"
+      ],
+      "tech": [
+        "Kotlin",
+        "Android",
+        "Gradle"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "Kotlin",
+      "stars": 0,
+      "pushedAt": "2026-11-26T08:26:02Z",
+      "repoUrl": "https://github.com/alaamohammed864/1x-ray",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#60A5FA",
+        "modules": [
+          "app/",
+          "build.gradle.kts"
+        ],
+        "seed": 847
+      }
+    },
+    {
+      "id": "gh-1470099071",
+      "slug": "x-ray",
+      "source": "github",
+      "title": "منظومة العرض التشريحي X-Ray",
+      "purpose": "مشروع تجريبي يجمع تطبيق أندرويد ووثائق عربية/إنجليزية لاستكشاف واجهات الأشعة والتشريح.",
+      "usage": "مراجعة التوثيق الثنائي اللغة وتشغيل بيئة العرض على أندرويد أو الويب.",
+      "benefits": "توثيق المسار الأولي لتطوير عدسة التشريح.",
+      "features": [
+        "دليل استخدام باللغتين العربية والإنجليزية",
+        "تهيئة Gradle وأتمتة البناء",
+        "نواة واجهة العرض التشريحي"
+      ],
+      "tech": [
+        "HTML",
+        "Android",
+        "Gradle"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-11-24T12:47:50Z",
+      "repoUrl": "https://github.com/alaamohammed864/x-ray",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#60A5FA",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "README_AR.md",
+          "app/"
+        ],
+        "seed": 863
+      }
+    },
+    {
+      "id": "gh-1461281359",
+      "slug": "Centrifugal-Pump-Academy",
+      "source": "github",
+      "title": "أكاديمية مضخات الطرد المركزي",
+      "purpose": "أكاديمية هندسية تفاعلية لتعليم ميكانيكا مضخات الطرد المركزي ومكوناتها مع نسخة تطبيق أندرويد via Capacitor.",
+      "usage": "دراسة منحنيات الأداء، المروحة الدافعة، التكهف، وموانع التسرب الميكانيكية تفاعلياً.",
+      "benefits": "تأهيل مهندسي الميكانيك والنفط لفهم أعطال المضخات وتشغيلها بكفاءة.",
+      "features": [
+        "وحدات تعليمية تفاعلية للمضخات الدوارة",
+        "مشاريع HTML/Vite متكاملة مع Capacitor Android",
+        "دعم التشغيل عبر المتصفح والهواتف"
+      ],
+      "tech": [
+        "HTML5",
+        "TypeScript",
+        "Capacitor",
+        "Android"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-11-21T05:41:00Z",
+      "repoUrl": "https://github.com/alaamohammed864/Centrifugal-Pump-Academy",
+      "liveUrl": "https://centrifugal-pump-academy.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/centrifugal-pump-academy",
+      "imageUrl": "/src/assets/images/pump_academy_cutaway_1796492314433.jpg",
+      "visualSpec": {
+        "motif": "pump-machinery",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "Centrifugal_Pump_Academy.html",
+          "capacitor.config.ts"
+        ],
+        "seed": 204
+      }
+    },
+    {
+      "id": "gh-1367952587",
+      "slug": "PetroSimX-Process-CAE-Studio",
+      "source": "github",
+      "title": "استوديو PetroSimX لهندسة العمليات",
+      "purpose": "محطة عمل احترافية لتصميم مخططات العمليات الكيميائية Flowsheet CAD ومحاكاة المفاعلات والديناميكا الحرارية.",
+      "usage": "رسم شبكات الأنابيب والمبادلات وحساب التوازن الحراري وحركية التفاعلات.",
+      "benefits": "تمكين مهندسي الكيمياء والنفط من نمذجة العمليات الصناعية مباشرة عبر المتصفح.",
+      "features": [
+        "محرك محاكاة هندسية للعمليات والمفاعلات",
+        "مخططات Flowsheet تفاعلية ثنائية اللغة",
+        "تقرير تقني مفصل ومعمارية معيارية"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Process CAE",
+        "Web"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-20T11:22:10Z",
+      "repoUrl": "https://github.com/alaamohammed864/PetroSimX-Process-CAE-Studio",
+      "liveUrl": "https://petrosimxcaestudio.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/petrosimxcaestudio",
+      "imageUrl": "/src/assets/images/petrosimx_reactor_pid_1796492316105.jpg",
+      "visualSpec": {
+        "motif": "reactor-pid",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "src/engine",
+          "TECHNICAL_REPORT.md"
+        ],
+        "seed": 622
+      }
+    },
+    {
+      "id": "gh-1394483491",
+      "slug": "Apex-HSE-Enterprise---ISO-45001-Platform",
+      "source": "github",
+      "title": "منصة Apex HSE المؤسسية — ISO 45001",
+      "purpose": "نظام متكامل لإدارة الصحة والسلامة المهنية وفق معايير ISO 45001:2018 وOSHA ومصفوفة المخاطر ALARP.",
+      "usage": "تقييم المخاطر التشغيلية، متابعة الامتثال المعياري، وتوثيق إجراءات السلامة الصناعية.",
+      "benefits": "رفع مستوى السلامة المؤسسية في المشاريع النفطية والصناعية عبر حوكمة رقمية موحدة.",
+      "features": [
+        "التوافق مع ISO 45001 وOSHA 1926/1910",
+        "معمارية موثقة بالكامل في ARCHITECTURE.md",
+        "مخطط قاعدة بيانات متكامل للمنشآت"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "ISO 45001",
+        "HSE"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-20T11:15:42Z",
+      "repoUrl": "https://github.com/alaamohammed864/Apex-HSE-Enterprise---ISO-45001-Platform",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#34D399",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "ARCHITECTURE.md",
+          "DATABASE_SCHEMA.md"
+        ],
+        "seed": 344
+      },
+      "imageUrl": "/src/assets/images/hse_ptw_command_3d_1796502677870.jpg"
+    },
+    {
+      "id": "gh-1464924551",
+      "slug": "complete_pump",
+      "source": "github",
+      "title": "مكتبة مجسمات المضخات الشاملة 3D",
+      "purpose": "مستودع نماذج هندسية ثلاثية الأبعاد بصيغة GLB يغطي 17 نوعاً وحالة تشغيلية للمضخات الصناعية.",
+      "usage": "تضمين مجسمات المضخات التفصيلية (التكهف، الطرق المائي، المحاذاة، والموانع) في التطبيقات الهندسية.",
+      "benefits": "توفير أصول 3D جاهزة للتدريب الهندسي وتشريح المضخات متعددة المراحل والترددية.",
+      "features": [
+        "17 نموذج GLB لمضخات الطرد والتروس واللولبية",
+        "نماذج خاصة بظاهرة التكهف والطرق المائي",
+        "تفكيك أجزاء المضخة exploded_pump.glb"
+      ],
+      "tech": [
+        "GLB",
+        "3D Assets",
+        "CAD"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "غير محدد",
+      "stars": 0,
+      "pushedAt": "2026-11-20T03:16:20Z",
+      "repoUrl": "https://github.com/alaamohammed864/complete_pump",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "pump-machinery",
+        "accentHex": "#0EA5E9",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "cavitation_model.glb",
+          "water_hammer.glb"
+        ],
+        "seed": 289
+      }
+    },
+    {
+      "id": "gh-1462721986",
+      "slug": "CIVIL-AND-MECHANICAL-3D",
+      "source": "github",
+      "title": "منصة الهندسة المدنية والميكانيكية 3D",
+      "purpose": "تطبيق هجين للويب والأندرويد يجمع نماذج المحاكاة المدنية والميكانيكية ثلاثية الأبعاد مع حزمة Capacitor.",
+      "usage": "استعراض المكونات الإنشائية والميكانيكية ثلاثية الأبعاد على المتصفح أو تطبيق الهاتف.",
+      "benefits": "توفير أداة مرجعية متنقلة لطلبة ومهندسي المدني والميكانيك.",
+      "features": [
+        "دعم تشغيل ويب + تطبيق أندرويد عبر Capacitor",
+        "خادم خلفي مدمج وأتمتة بناء Codemagic",
+        "واجهة عرض ثلاثية الأبعاد سريعة الاستجابة"
+      ],
+      "tech": [
+        "TypeScript",
+        "Capacitor",
+        "Android",
+        "3D"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-18T13:51:31Z",
+      "repoUrl": "https://github.com/alaamohammed864/CIVIL-AND-MECHANICAL-3D",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#34D399",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "capacitor.config.ts",
+          "server.ts"
+        ],
+        "seed": 719
+      }
+    },
+    {
+      "id": "gh-1461493719",
+      "slug": "app-pumps",
+      "source": "github",
+      "title": "مستودع تطبيقات المضخات (أولي)",
+      "purpose": "مستودع تعريفي أولي مخصص لمشروع تطبيقات المضخات في انتظار رفع الشيفرة والمجسمات.",
+      "usage": "نقطة بداية تنظيمية لمشاريع المضخات الصناعية.",
+      "benefits": "حجز الهوية المستودعية وتوثيق التوجه العام.",
+      "features": [
+        "ملف README.md تعريفي أولي"
+      ],
+      "tech": [
+        "Markdown"
+      ],
+      "category": "تجريبي",
+      "status": "مستودع",
+      "language": "غير محدد",
+      "stars": 0,
+      "pushedAt": "2026-11-17T14:04:24Z",
+      "repoUrl": "https://github.com/alaamohammed864/app-pumps",
+      "liveUrl": "",
+      "summarizedAt": null,
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "pump-machinery",
+        "accentHex": "#64748B",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "README.md"
+        ],
+        "seed": 112
+      }
+    },
+    {
+      "id": "gh-1449401406",
+      "slug": "ZME",
+      "source": "github",
+      "title": "محطة ZME ثلاثية الأبعاد + GPS (دون إنترنت)",
+      "purpose": "بيئة محاكاة ثلاثية الأبعاد لمنشأة صناعية مع تتبع إحداثيات GPS تعمل بملف واحد دون اتصال بالإنترنت.",
+      "usage": "استكشاف مخطط المحطة الميداني ومطابقة المواقع الجغرافية محلياً.",
+      "benefits": "تمكين الفرق الميدانية من استعراض المنشأة دون الحاجة لاتصال سحابي.",
+      "features": [
+        "ملف plant3d_offline_gps_v3.html مستقل تماماً",
+        "دمج المشهد ثلاثي الأبعاد مع إحداثيات GPS",
+        "جاهز للتشغيل الميداني الفوري"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "GPS",
+        "Offline"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-11-07T13:53:38Z",
+      "repoUrl": "https://github.com/alaamohammed864/ZME",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "plc-scada-twin",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "plant3d_offline_gps_v3.html"
+        ],
+        "seed": 881
+      }
+    },
+    {
+      "id": "gh-1442080023",
+      "slug": "Came-partial",
+      "source": "github",
+      "title": "تتبع اليد بالجسيمات التفاعلية",
+      "purpose": "تجربة تفاعلية عبر الكاميرا لتتبع حركة اليد بالوقت الفعلي وتحريك سحب الجسيمات البصرية.",
+      "usage": "تشغيل الكاميرا وتحريك اليد أمام الشاشة للتحكم بتأثيرات الجسيمات الضوئية.",
+      "benefits": "استكشاف تفاعل الإنسان والحاسوب عبر الرؤية الحاسوبية في المتصفح.",
+      "features": [
+        "التقاط حركة اليد عبر الكاميرا الحية",
+        "محرك جسيمات مرئي عالي التباين",
+        "عمل مباشر في ملف index.html"
+      ],
+      "tech": [
+        "HTML5",
+        "Hand Tracking",
+        "Particles",
+        "Canvas"
+      ],
+      "category": "تجريبي",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-11-01T17:56:54Z",
+      "repoUrl": "https://github.com/alaamohammed864/Came-partial",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "hand-particles",
+        "accentHex": "#A78BFA",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "index.html",
+          "Hand Tracking"
+        ],
+        "seed": 902
+      }
+    },
+    {
+      "id": "gh-1441751708",
+      "slug": "production-pid-3d-guide",
+      "source": "github",
+      "title": "دليل الإنتاج وP&ID ثلاثي الأبعاد",
+      "purpose": "دليل عربي تفاعلي لمعدات إنتاج النفط والغاز ومخططات P&ID مدعوم بـ 16 نموذج GLB ثلاثي الأبعاد.",
+      "usage": "استعراض المبادلات الحرارية، فواصل الطين والغاز، صمامات التحكم، ومنظومة منع التموج للمضخات.",
+      "benefits": "تبسيط فهم معدات الإنتاج السطحية وأجهزة القياس DCS لطلبة ومهندسي النفط.",
+      "features": [
+        "16 مجسم GLB لمعدات الإنتاج وفواصل الغاز",
+        "شروحات عربية تفاعلية لأنظمة P&ID وDCS",
+        "موقع ثابت يعمل مباشرة عبر index.html"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "GLB",
+        "P&ID"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-11-01T11:37:14Z",
+      "repoUrl": "https://github.com/alaamohammed864/production-pid-3d-guide",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "reactor-pid",
+        "accentHex": "#34D399",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "Shell & Tube.glb",
+          "Mud Gas Separator.glb"
+        ],
+        "seed": 263
+      }
+    },
+    {
+      "id": "gh-1429174576",
+      "slug": "Game-",
+      "source": "github",
+      "title": "القيادة العالمية — محاكي استراتيجي 3D",
+      "purpose": "لعبة محاكاة عسكرية وجيوسياسية استراتيجية ثلاثية الأبعاد تضم كرة أرضية تكتيكية، قتالاً، دبلوماسية واقتصاد حرب.",
+      "usage": "قيادة العمليات العسكرية، إدارة الدبلوماسية والأبحاث، وتوجيه الوحدات الجوية والبرية.",
+      "benefits": "تجربة استراتيجية متكاملة تجمع المحاكاة الفيزيائية والذكاء الاصطناعي في المتصفح.",
+      "features": [
+        "خرائط مسرح عمليات ثلاثية الأبعاد وكرة تكتيكية",
+        "أنظمة قتال ودبلوماسية واقتصاد وبحث علمي",
+        "محرك ذكاء اصطناعي لإدارة الدول والوحدات"
+      ],
+      "tech": [
+        "TypeScript",
+        "Three.js",
+        "Game Engine",
+        "AI"
+      ],
+      "category": "لعبة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-10-27T06:41:46Z",
+      "repoUrl": "https://github.com/alaamohammed864/Game-",
+      "liveUrl": "https://game-rho-lake-27.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/game-rho-lake-27",
+      "visualSpec": {
+        "motif": "tactical-globe",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "src/combat",
+          "src/diplomacy"
+        ],
+        "seed": 455
+      },
+      "imageUrl": "/src/assets/images/tactical_globe_radar_1796502679403.jpg"
+    },
+    {
+      "id": "gh-1363565913",
+      "slug": "AutoFix-3D-Diagnostic-OS1",
+      "source": "github",
+      "title": "نظام AutoFix للتشخيص ثلاثي الأبعاد",
+      "purpose": "منظومة تشخيص ميكانيكي وكهربائي ثلاثية الأبعاد للمركبات والمحركات مع مسارات فحص موجهة والعمل دون إنترنت.",
+      "usage": "تتبع الأعطال الكهربائية والميكانيكية، فحص القياسات الحية، وإدارة أوامر الورشة.",
+      "benefits": "تسريع كشف أعطال منظومات القدرة والمعايرة بدقة بصرية عالية.",
+      "features": [
+        "وحدات تشخيص كهربائية ومحاكاة ثلاثية الأبعاد",
+        "قاعدة بيانات محلية والعمل دون اتصال Offline",
+        "دعم ثنائي اللغة عربي وإنجليزي ومساعد ذكي"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "3D Telemetry",
+        "PWA"
+      ],
+      "category": "أداة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-09-13T10:25:28Z",
+      "repoUrl": "https://github.com/alaamohammed864/AutoFix-3D-Diagnostic-OS1",
+      "liveUrl": "https://autofix3ddiagnostic.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/autofix3ddiagnostic",
+      "imageUrl": "/src/assets/images/autofix_powertrain_3d_1796492315258.jpg",
+      "visualSpec": {
+        "motif": "automotive-diag",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "src/electrical",
+          "src/workshop"
+        ],
+        "seed": 518
+      }
+    },
+    {
+      "id": "gh-1363884812",
+      "slug": "chem-lab-kappa",
+      "source": "github",
+      "title": "مختبر علاء للكيمياء والمواد",
+      "purpose": "بيئة علمية تفاعلية لمحاكاة المدارات الذرية، البلورات، وتآكل المعادن والأنابيب مع مساعد علمي ذكي.",
+      "usage": "استكشاف البنية الذرية، اختبارات التآكل المعدني، وتجارب المواد في مختبر افتراضي.",
+      "benefits": "دعم البحث الهندسي والتعليم الكيميائي بأدوات بصرية دقيقة في المتصفح.",
+      "features": [
+        "محاكاة المدارات الذرية والتركيب البلوري",
+        "مختبر تفاعلي لدراسة تآكل المعادن",
+        "مساعد ذكاء اصطناعي علمي مدمج"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "Chemistry"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-09-11T10:48:27Z",
+      "repoUrl": "https://github.com/alaamohammed864/chem-lab-kappa",
+      "liveUrl": "https://chem-lab-kappa-one.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/chem-lab-kappa-one",
+      "imageUrl": "/src/assets/images/chem_crystal_orbital_1796492316539.jpg",
+      "visualSpec": {
+        "motif": "chem-orbital",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#818CF8",
+        "modules": [
+          "AtomOrbitalLabModal",
+          "CorrosionLabModal"
+        ],
+        "seed": 731
+      }
+    },
+    {
+      "id": "gh-1362245710",
+      "slug": "chem-lab",
+      "source": "github",
+      "title": "منصة Chem-Lab الكيميائية (Next.js)",
+      "purpose": "تطبيق ويب علمي مبني بـ Next.js لدراسة المفاهيم والعمليات الكيميائية مع مكتبة مكونات تفاعلية.",
+      "usage": "تصفح المختبرات والأدوات الكيميائية في تطبيق Next.js متجاوب.",
+      "benefits": "بنية قابلة للتوسع لمحتوى الكيمياء والهندسة الكيميائية.",
+      "features": [
+        "معمارية App Router في Next.js",
+        "مكتبة مكونات UI معيارية ووثائق docs",
+        "تهيئة أنماط حديثة بـ PostCSS وTailwind"
+      ],
+      "tech": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind",
+        "Chemistry"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-09-09T05:50:27Z",
+      "repoUrl": "https://github.com/alaamohammed864/chem-lab",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "chem-orbital",
+        "accentHex": "#34D399",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "app/",
+          "components/ui"
+        ],
+        "seed": 742
+      }
+    },
+    {
+      "id": "gh-1357899417",
+      "slug": "4M-Engineering-Cloud-Precision-CAE-CAD-BIM-Workbench",
+      "source": "github",
+      "title": "منصة 4M الهندسية السحابية CAD/BIM/CAE",
+      "purpose": "بيئة عمل هندسية متصفحية شاملة للتصميم المعماري والإنشائي BIM وتحليلات العناصر المحدودة FEA والديناميكا الحرارية OpenFOAM.",
+      "usage": "إنشاء النماذج الهندسية، توليد الشبكات الحسابية Mesh، وتشغيل محاكاة الإجهادات والتدفق عبر الواجهة السحابية.",
+      "benefits": "دمج أدوات CAD/BIM مع محركات الفيزياء والتحليل الهندسي في بيئة ويب موحدة مجانية.",
+      "features": [
+        "نواة هندسية python مع OpenFOAM وmesh_generator",
+        "واجهة TypeScript تفاعلية للرسم والنمذجة ثلاثية الأبعاد",
+        "دعم الحاويات Docker وجداول البيانات"
+      ],
+      "tech": [
+        "TypeScript",
+        "Three.js",
+        "Python",
+        "OpenFOAM"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-09-09T01:59:18Z",
+      "repoUrl": "https://github.com/alaamohammed864/4M-Engineering-Cloud-Precision-CAE-CAD-BIM-Workbench",
+      "liveUrl": "https://4m-engineering-cloud.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/4m-engineering-cloud",
+      "imageUrl": "/src/assets/images/cae_cad_bim_mesh_1796492315184.jpg",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "geometry_kernel.py",
+          "openfoam_adapter.py"
+        ],
+        "seed": 412
+      }
+    },
+    {
+      "id": "gh-1354256276",
+      "slug": "Aetheris-Terminal",
+      "source": "github",
+      "title": "منصة Aetheris للتداول الكمي والذكاء الاصطناعي",
+      "purpose": "واجهة طرفية عالية التردد للتحليل المالي والتداول الكمي مدعومة بمحرك كسوري وإدارة مخاطر وشبكات عصبية.",
+      "usage": "مراقبة الرسوم الكسرية، تحليل الإشارات الكمية، وقياس مستويات المخاطر في الوقت الفعلي.",
+      "benefits": "توفير لوحة تحكم مالية متقدمة مبنية على معمارية TypeScript حديثة.",
+      "features": [
+        "محرك تحليل كسوري وإدارة مخاطر",
+        "تكامل نماذج التنبؤ العصبية",
+        "واجهة طرفية مظلمة سريعة الاستجابة"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Quant Engine",
+        "AI"
+      ],
+      "category": "أداة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-09-02T04:32:23Z",
+      "repoUrl": "https://github.com/alaamohammed864/Aetheris-Terminal",
+      "liveUrl": "https://aetheris-terminal.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/aetheris-terminal",
+      "visualSpec": {
+        "motif": "neural-quant",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "src/components",
+          "Neural Stack"
+        ],
+        "seed": 512
+      },
+      "imageUrl": "/src/assets/images/aetheris_quant_ai_1796502679237.jpg"
+    },
+    {
+      "id": "gh-1351914130",
+      "slug": "Aunderautryxz",
+      "source": "github",
+      "title": "مختبر TwinLab للأتمتة الصناعية PLC/SCADA",
+      "purpose": "مختبر افتراضي متكامل عبر المتصفح لمحاكاة متحكمات PLC والدوائر الكهربائية والتوائم الرقمية وشاشات SCADA/HMI.",
+      "usage": "بناء وتجربة منطق التحكم الصناعي ومحاكاة الدوائر في فصول افتراضية تفاعلية.",
+      "benefits": "تدريب مهندسي الأتمتة والتحكم على أنظمة SCADA وPLC دون معدات معملية باهظة.",
+      "features": [
+        "محرك محاكاة PLC وSCADA/HMI",
+        "ربط الدوائر الكهربائية مع التوأم الرقمي 3D",
+        "دعم واجهات متعددة اللغات وفصول افتراضية"
+      ],
+      "tech": [
+        "TypeScript",
+        "PLC",
+        "SCADA",
+        "Digital Twin"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-31T03:14:58Z",
+      "repoUrl": "https://github.com/alaamohammed864/Aunderautryxz",
+      "liveUrl": "https://aunderautryxz.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/aunderautryxz",
+      "visualSpec": {
+        "motif": "plc-scada-twin",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#A78BFA",
+        "modules": [
+          "src/engine",
+          "src/services"
+        ],
+        "seed": 589
+      }
+    },
+    {
+      "id": "gh-1348701645",
+      "slug": "pwt-28-8-2026-eng-alaa-mohammed",
+      "source": "github",
+      "title": "نظام تصاريح العمل المتطور PTW",
+      "purpose": "تطبيق ويب TypeScript لإدارة تصاريح العمل وسلاسل الموافقة الميدانية وبيانات السلامة.",
+      "usage": "إنشاء طلبات تصاريح العمل، تدقيق الشروط الوقائية، ومتابعة حالة التصريح.",
+      "benefits": "تقليل الأخطاء الورقية في مواقع النفط والغاز وتسريع الاعتمادات.",
+      "features": [
+        "هيكلة بيانات ومعالجات TypeScript معيارية",
+        "إدارة أدوار الفحص والاعتماد",
+        "واجهة مستخدم سريعة لفرق HSE"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "HSE",
+        "PTW"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-27T16:23:44Z",
+      "repoUrl": "https://github.com/alaamohammed864/pwt-28-8-2026-eng-alaa-mohammed",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "src/data",
+          "src/utils"
+        ],
+        "seed": 929
+      }
+    },
+    {
+      "id": "gh-1348317832",
+      "slug": "permit-to-work-",
+      "source": "github",
+      "title": "نظام Permit-To-Work الرقمي",
+      "purpose": "واجهة رقمنة تصاريح العمل اليومية للتحكم بالأعمال الخطرة في المنشآت.",
+      "usage": "إعداد ومتابعة تصاريح العمل وتوثيق فحوصات ما قبل التشغيل.",
+      "benefits": "تسهيل الانتقال من السجلات الورقية إلى نماذج رقمية موثوقة.",
+      "features": [
+        "مكونات واجهة React معيارية",
+        "إدارة أنواع التصاريح والاعتمادات",
+        "بنية جاهزة للنشر السحابي"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Vite"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-27T10:02:58Z",
+      "repoUrl": "https://github.com/alaamohammed864/permit-to-work-",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#34D399",
+        "secondaryHex": "#60A5FA",
+        "modules": [
+          "src/App.tsx",
+          "metadata.json"
+        ],
+        "seed": 968
+      }
+    },
+    {
+      "id": "gh-1345710606",
+      "slug": "4MCAD_Professional",
+      "source": "github",
+      "title": "بيئة 4MCAD الاحترافية للرسم الهندسي",
+      "purpose": "تطبيق رسم هندسي CAD ثنائي وثلاثي الأبعاد مبني بـ TypeScript مع أدوات تعديل وطبقات وحسابات هندسية.",
+      "usage": "رسم المخططات الهندسية، تنظيم الطبقات، ومعاينة العناصر بدقة داخل المتصفح.",
+      "benefits": "بديل متصفحي خفيف لأعمال الصياغة الهندسية والنمذجة السريعة.",
+      "features": [
+        "لوحة رسم CAD تفاعلية وإدارة طبقات",
+        "إدارة بيانات المشروع ومكونات الواجهة المعيارية",
+        "نشر مباشر عبر Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "CAD",
+        "Canvas"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-27T05:29:03Z",
+      "repoUrl": "https://github.com/alaamohammed864/4MCAD_Professional",
+      "liveUrl": "https://4-mcad-professional.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/4-mcad-professional",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#A78BFA",
+        "modules": [
+          "src/components",
+          "src/utils"
+        ],
+        "seed": 753
+      }
+    },
+    {
+      "id": "gh-1340265880",
+      "slug": "CardStudio-Web-Professional2026",
+      "source": "github",
+      "title": "استوديو CardStudio لتصميم البطاقات الذكية",
+      "purpose": "منصة مؤسسية لتصميم وإصدار البطاقات التعريفية وإدارة طوابير الطباعة والتحقق الرقمي بالكاميرا.",
+      "usage": "تصميم قوالب البطاقات، الإصدار الدفعي، ومسح البطاقات للتحقق الفوري.",
+      "benefits": "توحيد إصدار بطاقات الموظفين والمقاولين للمؤسسات والشركات الهندسية.",
+      "features": [
+        "مصمم بطاقات تفاعلي وإصدار دفعي",
+        "قائمة انتظار للطباعة وتخصيص القوالب",
+        "تكامل الكاميرا للتحقق الرقمي"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Camera API",
+        "Print"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-20T04:14:13Z",
+      "repoUrl": "https://github.com/alaamohammed864/CardStudio-Web-Professional2026",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "id-card-studio",
+        "accentHex": "#60A5FA",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "src/studio",
+          "Camera Verify"
+        ],
+        "seed": 677
+      }
+    },
+    {
+      "id": "gh-1340259254",
+      "slug": "CardStudio-Web-Professional",
+      "source": "github",
+      "title": "استوديو البطاقات (الإصدار المبدئي)",
+      "purpose": "نواة المشروع التمهيدي لمنصة تصميم وإصدار البطاقات الرقمية قبل التوسع في نسخة 2026.",
+      "usage": "النسخة المنشورة التمهيدية لربط المعاينة على Vercel.",
+      "benefits": "تثبيت رابط النشر الأولي لاستوديو البطاقات.",
+      "features": [
+        "منشور عبر Vercel على رابط مستقر"
+      ],
+      "tech": [
+        "Web App"
+      ],
+      "category": "تجريبي",
+      "status": "منشور",
+      "language": "غير محدد",
+      "stars": 0,
+      "pushedAt": "2026-08-20T03:55:38Z",
+      "repoUrl": "https://github.com/alaamohammed864/CardStudio-Web-Professional",
+      "liveUrl": "https://card-studio-web-professional.vercel.app",
+      "summarizedAt": null,
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/card-studio-web-professional",
+      "visualSpec": {
+        "motif": "id-card-studio",
+        "accentHex": "#64748B",
+        "secondaryHex": "#60A5FA",
+        "modules": [
+          "README.md"
+        ],
+        "seed": 171
+      }
+    },
+    {
+      "id": "gh-1323712935",
+      "slug": "pwt-5-8-2026",
+      "source": "github",
+      "title": "بوابة تصاريح العمل السحابية PTW-Cloud",
+      "purpose": "منصة تصاريح عمل متصلة بقاعدة بيانات Firebase ومزودة بوسيط تحقق وإدارة صلاحيات.",
+      "usage": "تسجيل وإدارة تصاريح العمل الفورية ومزامنتها عبر السحابة.",
+      "benefits": "حفظ سجلات السلامة والرجوع إليها في أي وقت عبر لوحة مركزية.",
+      "features": [
+        "تكامل قاعدة بيانات وFirebase",
+        "طبقة Middleware للتحقق والحماية",
+        "منشور ويعمل مباشرة عبر Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Firebase",
+        "Server"
+      ],
+      "category": "أداة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-05T06:57:07Z",
+      "repoUrl": "https://github.com/alaamohammed864/pwt-5-8-2026",
+      "liveUrl": "https://pwt-5-8-2026.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/pwt-5-8-2026",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "src/db",
+          "src/middleware"
+        ],
+        "seed": 941
+      }
+    },
+    {
+      "id": "gh-1313459763",
+      "slug": "ptw-27-7-2026",
+      "source": "github",
+      "title": "منصة تصاريح العمل PTW Live",
+      "purpose": "تطبيق ويب لإدارة دورات حياة تصاريح العمل الصناعية مع حفظ البيانات السحابي.",
+      "usage": "تعبئة نماذج السلامة الميدانية ومراجعتها قبل بدء الأعمال الحرجة.",
+      "benefits": "تنظيم عمليات العزل والعمل في المواقع الهندسية بكفاءة.",
+      "features": [
+        "واجهة تفاعلية ببيانات تأسيسية جاهزة",
+        "ربط Firebase وخادم مدمج",
+        "نشر فوري على Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Firebase",
+        "PTW"
+      ],
+      "category": "أداة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-08-05T06:12:20Z",
+      "repoUrl": "https://github.com/alaamohammed864/ptw-27-7-2026",
+      "liveUrl": "https://ptw-27-7-2026.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/ptw-27-7-2026",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#10B981",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "initialData.ts",
+          "server.ts"
+        ],
+        "seed": 955
+      }
+    },
+    {
+      "id": "gh-1304752807",
+      "slug": "FOOTBALL2026-1",
+      "source": "github",
+      "title": "StadiView — مستكشف الملاعب ثلاثي الأبعاد",
+      "purpose": "تطبيق ثلاثي الأبعاد توليدي لمحاكاة ملعب كرة قدم واستعراض زاوية الرؤية من آلاف المقاعد بمنظور الشخص الأول.",
+      "usage": "اختيار أي مقعد في المدرجات والانتقال فوراً لمعاينة الملعب من تلك الزاوية.",
+      "benefits": "نموذج تفاعلي لتصميم الملاعب وتحسين تجربة المشجعين قبل يوم المباراة.",
+      "features": [
+        "توليد إجرائي كامل لمدرجات الملعب ثلاثية الأبعاد",
+        "منظور الشخص الأول لكل مقعد مختار",
+        "تحكم سلس في الكاميرا والإضاءة"
+      ],
+      "tech": [
+        "Three.js",
+        "TypeScript",
+        "Procedural 3D"
+      ],
+      "category": "لعبة",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-07-18T08:59:35Z",
+      "repoUrl": "https://github.com/alaamohammed864/FOOTBALL2026-1",
+      "liveUrl": "https://football-2026-1.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/football-2026-1",
+      "visualSpec": {
+        "motif": "stadium-3d",
+        "accentHex": "#34D399",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "src/stadium",
+          "index.html"
+        ],
+        "seed": 641
+      },
+      "imageUrl": "/src/assets/images/football_stadium_3d_1796502678102.jpg"
+    },
+    {
+      "id": "gh-1304752354",
+      "slug": "FOOTBALL2026",
+      "source": "github",
+      "title": "محاكي الملاعب (النسخة الأولية)",
+      "purpose": "مستودع أولي لمشروع محاكاة الملاعب الرياضية في انتظار استكمال الملفات كما في FOOTBALL2026-1.",
+      "usage": "نقطة مرجعية لإصدار الملاعب ثلاثي الأبعاد.",
+      "benefits": "تنظيم النسخ المتعاقبة لمحاكاة الملاعب.",
+      "features": [
+        "مقترن بالإصدار الكامل FOOTBALL2026-1"
+      ],
+      "tech": [
+        "3D Concept"
+      ],
+      "category": "تجريبي",
+      "status": "مستودع",
+      "language": "غير محدد",
+      "stars": 0,
+      "pushedAt": "2026-07-18T08:58:07Z",
+      "repoUrl": "https://github.com/alaamohammed864/FOOTBALL2026",
+      "liveUrl": "",
+      "summarizedAt": null,
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "stadium-3d",
+        "accentHex": "#64748B",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "Draft Repo"
+        ],
+        "seed": 129
+      }
+    },
+    {
+      "id": "gh-1220752150",
+      "slug": "safety-hub-pro",
+      "source": "github",
+      "title": "مركز السلامة المهنية Safety Hub Pro",
+      "purpose": "منصة حديثة لإدارة السلامة المهنية وتصاريح العمل PTW مع اختبارات آلية Vitest ومكونات UI احترافية.",
+      "usage": "تتبع الحوادث، إدارة تصاريح العمل، واستعراض مؤشرات السلامة.",
+      "benefits": "دمج لوحات المتابعة الوقائية مع اختبارات جودة برمجية موثوقة.",
+      "features": [
+        "وحدة مخصصة لإدارة PTW والصفحات التفاعلية",
+        "اختبارات وحدة مؤتمتة عبر Vitest",
+        "منشور عبر Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Vitest",
+        "Tailwind"
+      ],
+      "category": "أداة",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-06-28T10:19:48Z",
+      "repoUrl": "https://github.com/alaamohammed864/safety-hub-pro",
+      "liveUrl": "https://safety-hub-pro-eight.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/safety-hub-pro-eight",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#0EA5E9",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "src/ptw",
+          "src/pages"
+        ],
+        "seed": 977
+      }
+    },
+    {
+      "id": "gh-1261021498",
+      "slug": "AlaacurviloftRBZ",
+      "source": "github",
+      "title": "إضافة AlaaCurviloftRBZ لـ SketchUp",
+      "purpose": "مستودع مخصص لتغليف وتوثيق إضافة النمذجة المنحنية RBZ لبرامج التصميم الهندسي.",
+      "usage": "توثيق الإضافة الخاصة بتوليد الأسطح المنحنية.",
+      "benefits": "نقطة مرجعية لتوزيع إضافات النمذجة الهندسية.",
+      "features": [
+        "توثيق README.md للإضافة الهندسية"
+      ],
+      "tech": [
+        "Ruby/RBZ",
+        "CAD Plugin"
+      ],
+      "category": "أداة",
+      "status": "مستودع",
+      "language": "غير محدد",
+      "stars": 0,
+      "pushedAt": "2026-06-06T06:20:49Z",
+      "repoUrl": "https://github.com/alaamohammed864/AlaacurviloftRBZ",
+      "liveUrl": "",
+      "summarizedAt": null,
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#64748B",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "README.md"
+        ],
+        "seed": 155
+      }
+    },
+    {
+      "id": "gh-1252030185",
+      "slug": "pipe-vision-quest",
+      "source": "github",
+      "title": "منصة Pipe Vision Quest لخطوط الأنابيب",
+      "purpose": "تطبيق هندسي حديث المبني بـ TanStack Router لاستكشاف وفحص منظومات الأنابيب الصناعية.",
+      "usage": "التنقل عبر المسارات التفاعلية وفحص بيانات الأنابيب والتوصيلات.",
+      "benefits": "تجربة ويب سريعة تعتمد التوجيه الحديث والتكامل الخادمي.",
+      "features": [
+        "توجيه حديث عبر routes وrouteTree.gen.ts",
+        "تكامل خادم وخطافات بيانات مخصصة",
+        "تصميم متجاوب بمكونات معيارية"
+      ],
+      "tech": [
+        "TypeScript",
+        "TanStack Router",
+        "React"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-05-28T06:04:04Z",
+      "repoUrl": "https://github.com/alaamohammed864/pipe-vision-quest",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "reactor-pid",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#A78BFA",
+        "modules": [
+          "src/routes",
+          "src/server.ts"
+        ],
+        "seed": 295
+      }
+    },
+    {
+      "id": "gh-1229639657",
+      "slug": "Health-academy",
+      "source": "github",
+      "title": "أكاديمية مدار الصحة التعليمية",
+      "purpose": "منصة تعليمية عربية متقدمة للمختصين في الرعاية الصحية تجمع المعرفة الطبية بالتقنية الحديثة.",
+      "usage": "تصفح المساقات الطبية والخدمات التفاعلية للممارسين الصحيين.",
+      "benefits": "دعم التعليم الطبي المستمر عبر واجهة عربية احترافية ومنشورة.",
+      "features": [
+        "بنية خدمات تعليمية src/services",
+        "واجهة عربية سلسة للمختصين الطبيين",
+        "منشورة ومتاحة مباشرة عبر Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "HealthTech"
+      ],
+      "category": "تعليم",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-05-05T08:42:15Z",
+      "repoUrl": "https://github.com/alaamohammed864/Health-academy",
+      "liveUrl": "https://healthacademy.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/healthacademy",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#34D399",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "src/services",
+          "metadata.json"
+        ],
+        "seed": 361
+      }
+    },
+    {
+      "id": "gh-1229596999",
+      "slug": "healthtech-architect",
+      "source": "github",
+      "title": "معماري تقنيات الصحة HealthTech Architect",
+      "purpose": "تطبيق هندسة أنظمة صحية مبني على التوجيه الحديث لتحليل وتصميم التدفقات الطبية الرقمية.",
+      "usage": "استعراض المسارات السريرية وبنية البيانات الصحية تفاعلياً.",
+      "benefits": "نموذج منظم لبناء منصات الرعاية الصحية الرقمية الحديثة.",
+      "features": [
+        "شجرة مسارات تلقائية routeTree.gen.ts",
+        "إدارة بيانات وخطافات تفاعلية",
+        "هيكل كود نظيف بـ TypeScript"
+      ],
+      "tech": [
+        "TypeScript",
+        "TanStack Router",
+        "HealthTech"
+      ],
+      "category": "تعليم",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-05-05T07:48:23Z",
+      "repoUrl": "https://github.com/alaamohammed864/healthtech-architect",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#818CF8",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "src/routes",
+          "src/data"
+        ],
+        "seed": 398
+      }
+    },
+    {
+      "id": "gh-1225897962",
+      "slug": "my-digital-sanctuary",
+      "source": "github",
+      "title": "واحة المشاريع الرقمية Digital Sanctuary",
+      "purpose": "تطبيق ويب شخصي حديث المبني على TypeScript وTanStack Router بتصميم أنيق ومتجاوب.",
+      "usage": "التصفح السريع بين المسارات والمكونات التفاعلية في المتصفح.",
+      "benefits": "توفير مساحة رقمية مرتبة لتجارب التصميم والتطوير الحديثة.",
+      "features": [
+        "مسارات ذكية routeTree.gen.ts وتصميم مكونات UI",
+        "تهيئة نشر Cloudflare Wrangler",
+        "حزم مكتبية حديثة عبر Vite"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Wrangler",
+        "Tailwind"
+      ],
+      "category": "موقع",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-04-30T19:31:01Z",
+      "repoUrl": "https://github.com/alaamohammed864/my-digital-sanctuary",
+      "liveUrl": "https://my-digital-sanctuary.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/my-digital-sanctuary",
+      "visualSpec": {
+        "motif": "code-architecture",
+        "accentHex": "#60A5FA",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "src/routes",
+          "wrangler.jsonc"
+        ],
+        "seed": 648
+      }
+    },
+    {
+      "id": "gh-1225519209",
+      "slug": "Digital-Galaxy",
+      "source": "github",
+      "title": "بيئة Digital Galaxy التجريبية",
+      "purpose": "مساحة عمل برمجية متكاملة مستضافة سابقاً على Replit مع حزم وكيانات وموارد تفاعلية.",
+      "usage": "استعراض الأصول والمحاكاة الرقمية داخل بنية workspace متعددة الحزم.",
+      "benefits": "استكشاف الأفكار التفاعلية والنماذج السحابية السريعة.",
+      "features": [
+        "هيكلة pnpm-workspace ومكتبات مشتركة",
+        "موارد مرفقة وأصول بصرية في attached_assets",
+        "وثائق معمارية واضحة في replit.md"
+      ],
+      "tech": [
+        "TypeScript",
+        "pnpm",
+        "Web App"
+      ],
+      "category": "تجريبي",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-04-30T11:09:44Z",
+      "repoUrl": "https://github.com/alaamohammed864/Digital-Galaxy",
+      "liveUrl": "https://replit.com/@alfredaunder587/Digital-Galaxy",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "tactical-globe",
+        "accentHex": "#A78BFA",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "attached_assets",
+          "replit.md"
+        ],
+        "seed": 689
+      }
+    },
+    {
+      "id": "gh-1214349083",
+      "slug": "pwt",
+      "source": "github",
+      "title": "منظومة تصاريح العمل الصناعية PTW Suite",
+      "purpose": "مجموعة شاملة من 17 نموذجاً تفاعلياً لتصاريح العمل الباردة والساخنة مع سجل الغازات ومصفوفة المخاطر وQR.",
+      "usage": "إصدار تصاريح العمل، فحص معدات الوقاية PPE، واعتماد الأدوار المتعددة دون إنترنت.",
+      "benefits": "أتمتة إجراءات السلامة الميدانية في المصافي والمواقع الصناعية.",
+      "features": [
+        "نماذج العمل الساخن والبارد ثنائية اللغة RTL",
+        "مصفوفة المخاطر، سجل الغازات، وتقدم QR",
+        "تضمين عارض ثلاثي الأبعاد للعمل البارد"
+      ],
+      "tech": [
+        "HTML5",
+        "PTW",
+        "HSE",
+        "3D Viewer"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-04-18T17:09:09Z",
+      "repoUrl": "https://github.com/alaamohammed864/pwt",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "hse-ptw-matrix",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "cold-work-3d-viewer.html",
+          "risk-matrix.html"
+        ],
+        "seed": 917
+      }
+    },
+    {
+      "id": "gh-1211386188",
+      "slug": "3D_lift_manager_with_audio",
+      "source": "github",
+      "title": "مدير عمليات الرفع الثقيل 3D مع الصوت",
+      "purpose": "بيئة محاكاة وتخطيط عمليات الرفع بالرافعات ثلاثية الأبعاد مع تنبيهات صوتية وسيناريوهات متعددة.",
+      "usage": "اختيار خطط الرفع، معاينة حركة الرافعة في المشهد الثلاثي الأبعاد، ومراقبة زوايا الأمان.",
+      "benefits": "تقليل مخاطر الرفع الثقيل عبر التخطيط البصري المسبق للرافعات.",
+      "features": [
+        "مشهد رافعة ثلاثي الأبعاد 3d_crane_lift_scene.html",
+        "تنبيهات وإرشادات صوتية مدمجة",
+        "حزمة خطط رفع قابلة للتشغيل الفوري"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "Web Audio",
+        "Rigging"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-04-15T10:45:29Z",
+      "repoUrl": "https://github.com/alaamohammed864/3D_lift_manager_with_audio",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "crane-lifting",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "3d_crane_lift_scene.html",
+          "lift_plan_manager"
+        ],
+        "seed": 184
+      },
+      "imageUrl": "/src/assets/images/crane_lift_rigging_3d_1796502678326.jpg"
+    },
+    {
+      "id": "gh-1210674797",
+      "slug": "lifting",
+      "source": "github",
+      "title": "منظومة إدارة خطط الرفع Lift Plan",
+      "purpose": "تطبيق TypeScript منظم لحساب وإدارة خطط الرفع الثقيل والرافعات مع متجر حالة متكامل.",
+      "usage": "إدخال أوزان الأحمال ومعطيات الرافعة لتوثيق خطة رفع معتمدة.",
+      "benefits": "توفير منصة ويب سحابية لتوثيق حسابات الرفع والامتثال للسلامة.",
+      "features": [
+        "إدارة حالة مركزية src/store وهيكلة بيانات دقيقة",
+        "مكونات UI حديثة وواجهة واضحة",
+        "منشور مباشرة على Vercel"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Tailwind",
+        "Rigging"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-04-14T16:49:38Z",
+      "repoUrl": "https://github.com/alaamohammed864/lifting",
+      "liveUrl": "https://lifting-sigma.vercel.app",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/lifting-sigma",
+      "visualSpec": {
+        "motif": "crane-lifting",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "src/store",
+          "src/data"
+        ],
+        "seed": 229
+      }
+    },
+    {
+      "id": "gh-1210333161",
+      "slug": "VNEW14-4-2026",
+      "source": "github",
+      "title": "حزمة استوديو AXIOM وCAD/CAM التفاعلية",
+      "purpose": "تجميعة تطبيقات ملف-واحد متكاملة تشمل AXIOM Engineering Suite وCAD/CAM Studio Pro وتطبيقات عراقية تفاعلية.",
+      "usage": "تشغيل أي من تطبيقات CAD.html أو CAM31.html أو Enterprise.html مباشرة في المتصفح.",
+      "benefits": "إتاحة نماذج التصنيع بمساعدة الحاسوب CAD/CAM والتصميم الفوري دون خادم.",
+      "features": [
+        "إصدارات متقدمة من CAD_CAM_Studio_Pro1_v31",
+        "تطبيقات المؤسسات العراقية Iraq_Apps_Interactive",
+        "دليل معمارية AXIOM_PID_3D_MasterPrompt"
+      ],
+      "tech": [
+        "HTML5",
+        "CAD/CAM",
+        "3D",
+        "Single-File"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-04-14T10:26:11Z",
+      "repoUrl": "https://github.com/alaamohammed864/VNEW14-4-2026",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "CAD_CAM_Studio_Pro1.html",
+          "3d.html"
+        ],
+        "seed": 811
+      }
+    },
+    {
+      "id": "gh-1210130081",
+      "slug": "NEW14-4-2024",
+      "source": "github",
+      "title": "بيئة React Three Fiber وCAD/CAM",
+      "purpose": "مكتبة وتطبيقات JavaScript/JSX مدمجة لـ React Three Fiber وDrei مع نماذج CAD/CAM وAXIOM Suite.",
+      "usage": "تجربة مشاهد Three.js التفاعلية داخل متصفح مباشر مع حزم UI مضمنة.",
+      "benefits": "اختبار التفاعل ثلاثي الأبعاد مع أدوات التصميم الهندسي بأقل تعقيد.",
+      "features": [
+        "دمج حزم @react-three_fiber وdrei محلياً",
+        "نماذج CAD وCAM31 وEnterprise",
+        "إصدار ملف واحد قابل للتشغيل المباشر"
+      ],
+      "tech": [
+        "JavaScript",
+        "React Three Fiber",
+        "CAD/CAM"
+      ],
+      "category": "تجريبي",
+      "status": "نشط",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-04-14T09:16:33Z",
+      "repoUrl": "https://github.com/alaamohammed864/NEW14-4-2024",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#818CF8",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "@react-three_fiber.js",
+          "CAM31.html"
+        ],
+        "seed": 836
+      }
+    },
+    {
+      "id": "gh-1191616553",
+      "slug": "zai-assistant",
+      "source": "github",
+      "title": "إضافة Z.ai Assistant لـ VS Code",
+      "purpose": "إضافة برمجية خفيفة لمحرر VS Code توفر شريطاً جانبياً للدردشة وأمر Ask Z.ai لمساعدة المطورين.",
+      "usage": "تثبيت الإضافة في VS Code وتمرير نقطة اتصال API لطرح الأسئلة البرمجية مباشرة.",
+      "benefits": "رفع إنتاجية البرمجة دون مغادرة بيئة التطوير VS Code.",
+      "features": [
+        "شريط جانبي تفاعلي للمحادثة داخل VS Code",
+        "أمر سريع Ask Z.ai لكتابة ومراجعة الكود",
+        "بنية TypeScript قابلة للنشر عبر vsce"
+      ],
+      "tech": [
+        "TypeScript",
+        "VS Code API",
+        "AI Extension"
+      ],
+      "category": "أداة",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-04-11T16:09:05Z",
+      "repoUrl": "https://github.com/alaamohammed864/zai-assistant",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "neural-quant",
+        "accentHex": "#818CF8",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "src/extension.ts",
+          "package.json"
+        ],
+        "seed": 615
+      }
+    },
+    {
+      "id": "gh-1183283093",
+      "slug": "academy",
+      "source": "github",
+      "title": "بوابة الأكاديمية التعليمية",
+      "purpose": "موقع ثابت للأكاديمية التعليمية مجهز بملفات الفهرسة Sitemap والتحقق من محركات البحث SEO.",
+      "usage": "استعراض الصفحة الرئيسية والوصول للمحتوى التعليمي الموثق.",
+      "benefits": "حضور رقمي سريع الظهور في محركات البحث للمحتوى التدريبي.",
+      "features": [
+        "تهيئة sitemap.xml وrobots.txt للبحث",
+        "تحقق محرك بحث Google المدمج",
+        "توثيق كامل للاستخدام والتثبيت"
+      ],
+      "tech": [
+        "HTML5",
+        "SEO",
+        "Sitemap"
+      ],
+      "category": "موقع",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-04-11T16:06:43Z",
+      "repoUrl": "https://github.com/alaamohammed864/academy",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "code-architecture",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "index.html",
+          "sitemap.xml"
+        ],
+        "seed": 774
+      }
+    },
+    {
+      "id": "gh-1192948370",
+      "slug": "myweb",
+      "source": "github",
+      "title": "بوابة الأدوات الهندسية وSmartPOS",
+      "purpose": "مستودع يجمع أدوات CAD/CAM وStudio_Pro_v32 مع نظام نقاط البيع الذكي SmartPOS وملفات تخطيط ثلاثية الأبعاد.",
+      "usage": "تشغيل التطبيقات المستقلة عبر المتصفح لأعمال التصميم الهندسي أو الإدارة التجارية.",
+      "benefits": "مرونة تجميع الحلول الهندسية والتجارية في نماذج أولية سريعة.",
+      "features": [
+        "تضمين Studio_Pro_v32.html وCAD_CAM_Studio",
+        "نموذج نظام نقاط بيع متكامل SmartPOS.html",
+        "خطة تطوير واضحة في TODO.md"
+      ],
+      "tech": [
+        "HTML5",
+        "JSX",
+        "CAD/CAM",
+        "POS"
+      ],
+      "category": "موقع",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-29T16:48:10Z",
+      "repoUrl": "https://github.com/alaamohammed864/myweb",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "code-architecture",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "Studio_Pro_v32.html",
+          "SmartPOS.html"
+        ],
+        "seed": 859
+      }
+    },
+    {
+      "id": "gh-1185211513",
+      "slug": "heath",
+      "source": "github",
+      "title": "مشروع VitalWatch للمراقبة الصحية",
+      "purpose": "مستودع يجمع نموذج مراقبة المؤشرات الحيوية VitalWatch ووثائق الرعاية الصحية الرقمية.",
+      "usage": "تشغيل صفحة العرض الصحية ومراجعة الوثائق الهندسية والطبية المرفقة.",
+      "benefits": "حفظ وتوثيق مسودات أنظمة متابعة العلامات الحيوية.",
+      "features": [
+        "وثيقة مواصفات VitalWatch_AE_ENG_ALAA_MOHAMMED",
+        "صفحة عرض ويب index.html",
+        "أرشيف مشروع Careflow"
+      ],
+      "tech": [
+        "HTML5",
+        "HealthTech",
+        "VitalWatch"
+      ],
+      "category": "تجريبي",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-18T10:57:20Z",
+      "repoUrl": "https://github.com/alaamohammed864/heath",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#34D399",
+        "modules": [
+          "VitalWatch_AE.docx",
+          "index.html"
+        ],
+        "seed": 423
+      }
+    },
+    {
+      "id": "gh-1185205902",
+      "slug": "careflow-uk1",
+      "source": "github",
+      "title": "منظومة CareFlow لإدارة الرعاية",
+      "purpose": "نموذج تطبيق رعاية صحية مبني بـ React وTypeScript ومجهز باختبارات Playwright الشاملة.",
+      "usage": "تنظيم تدفقات المرضى ومتابعة الجداول الطبية في المتصفح.",
+      "benefits": "ضمان جودة واجهات الرعاية الصحية عبر اختبارات أتمتة Playwright.",
+      "features": [
+        "تكامل اختبارات Playwright e2e",
+        "مكونات UI حديثة وتنسيق Tailwind",
+        "ملفات إدارة المهام والتطوير"
+      ],
+      "tech": [
+        "TypeScript",
+        "React",
+        "Playwright",
+        "Tailwind"
+      ],
+      "category": "تجريبي",
+      "status": "نشط",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-03-18T10:49:43Z",
+      "repoUrl": "https://github.com/alaamohammed864/careflow-uk1",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "medical-anatomy",
+        "accentHex": "#2DD4BF",
+        "secondaryHex": "#60A5FA",
+        "modules": [
+          "playwright.config.ts",
+          "components.json"
+        ],
+        "seed": 472
+      }
+    },
+    {
+      "id": "gh-1183645042",
+      "slug": "boc_platform",
+      "source": "github",
+      "title": "منصة التدريب الإلكتروني — شركة نفط البصرة",
+      "purpose": "بوابة تدريب إلكتروني عربية RTL مصممة خصيصاً لبرامج التدريب والتأهيل في شركة نفط البصرة.",
+      "usage": "تصفح البرامج التدريبية الهندسية والنفطية عبر واجهة عربية واضحة.",
+      "benefits": "توفير منصة تعليمية مؤسسية متجاوبة لمهندسي قطاع النفط في البصرة.",
+      "features": [
+        "تصميم عربي RTL مخصص بخط Cairo",
+        "واجهة خفيفة سريعة التصفح",
+        "مخصصة لبيئة التدريب النفطي"
+      ],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "RTL",
+        "Training"
+      ],
+      "category": "موقع",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-16T20:21:08Z",
+      "repoUrl": "https://github.com/alaamohammed864/boc_platform",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#34D399",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "index.html",
+          "Basra Oil Training"
+        ],
+        "seed": 509
+      }
+    },
+    {
+      "id": "gh-1183586220",
+      "slug": "oil-center",
+      "source": "github",
+      "title": "بوابة مركز البيانات والعمليات النفطية",
+      "purpose": "موقع ويب تفاعلي لعرض خدمات ومعلومات مركز العمليات والبيانات الهندسية النفطية.",
+      "usage": "استعراض أقسام المركز والموارد المرفقة عبر الصفحة الرئيسية.",
+      "benefits": "توحيد الهوية الرقمية لمشاريع المراكز النفطية والهندسية.",
+      "features": [
+        "صفحة ويب سريعة الاستجابة مع أصول بصرية",
+        "تهيئة ملفات البحث robots.txt",
+        "هيكلة جاهزة للنشر الثابت"
+      ],
+      "tech": [
+        "HTML5",
+        "Web",
+        "Oil & Gas"
+      ],
+      "category": "موقع",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-16T19:10:10Z",
+      "repoUrl": "https://github.com/alaamohammed864/oil-center",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "index.html",
+          "assets/"
+        ],
+        "seed": 533
+      }
+    },
+    {
+      "id": "gh-1183253771",
+      "slug": "ENG_ALAA_MOHAMMED",
+      "source": "github",
+      "title": "مختبر المشاريع التفاعلية للمهندس علاء",
+      "purpose": "مجموعة تطبيقات ويب ثلاثية الأبعاد تضم عارض خرائط KMZ، محاكاة MIRV، الرسم بالهواء Air Draw، والبيئة البحرية.",
+      "usage": "فتح أي تطبيق محاكاة مباشرة مثل KMZ_Viewer أو cosmos_alaa_v3 أو hand-controlled-3d-world.",
+      "benefits": "تجميع تجارب المحاكاة الفضائية والبحرية والتفاعل الحركي في مستودع واحد.",
+      "features": [
+        "عارض ملفات KMZ الجغرافية ثلاثي الأبعاد",
+        "محاكاة مدارية وبحرية marine_orbital وMIRV",
+        "التحكم بالعالم ثلاثي الأبعاد عبر حركة اليد"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "KMZ/GIS",
+        "Hand Tracking"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-16T12:31:42Z",
+      "repoUrl": "https://github.com/alaamohammed864/ENG_ALAA_MOHAMMED",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "tactical-globe",
+        "accentHex": "#38BDF8",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "KMZ_Viewer.html",
+          "marine_orbital.html"
+        ],
+        "seed": 561
+      }
+    },
+    {
+      "id": "gh-1183186135",
+      "slug": "my-portfolio",
+      "source": "github",
+      "title": "أرشيف الأعمال وخريطة البصرة WGS84",
+      "purpose": "مستودع مشاريع يجمع إصدارات AXIOM PRO المتقدمة مع بيانات جغرافية لمحافظة البصرة basra_map_WGS84.geojson.",
+      "usage": "استعراض تطبيقات AXIOM v4–v6 وخرائط البصرة الجغرافية ومحاكاة الفضاء.",
+      "benefits": "توفير بيئة اختبار موحدة للخرائط الجغرافية والنماذج ثلاثية الأبعاد.",
+      "features": [
+        "بيانات GeoJSON حقيقية لخريطة البصرة WGS84",
+        "إصدارات متعددة من AXIOM_PRO المحسنة",
+        "تطبيقات التحكم باليد والرسم الهوائي"
+      ],
+      "tech": [
+        "HTML5",
+        "GeoJSON",
+        "Three.js",
+        "GIS"
+      ],
+      "category": "موقع",
+      "status": "نشط",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-03-16T11:17:13Z",
+      "repoUrl": "https://github.com/alaamohammed864/my-portfolio",
+      "liveUrl": "",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "tactical-globe",
+        "accentHex": "#22D3EE",
+        "secondaryHex": "#F59E0B",
+        "modules": [
+          "basra_map_WGS84.geojson",
+          "AXIOM_PRO_v6.html"
+        ],
+        "seed": 599
+      }
+    },
+    {
+      "id": "gh-1181567989",
+      "slug": "axiom-pro",
+      "source": "github",
+      "title": "AXIOM PRO v4.0 — المحاكاة متعددة الفيزياء",
+      "purpose": "بيئة محاكاة عناصر محدودة FEA متعددة الفيزياء في المتصفح تشمل الميكانيكا، الموائع، انتقال الحرارة، والإنشاءات.",
+      "usage": "بناء النموذج البارامتري في مشهد Three.js وحل المسائل الهندسية مباشرة.",
+      "benefits": "جمع 6 تخصصات تحليل هندسي في ملف متصفحي واحد سريع ومفتوح.",
+      "features": [
+        "حل مسائل ميكانيكا الموائع والحرارة والإنشاءات",
+        "محرر نماذج بارامتري مباشر بتقنية Three.js",
+        "منفذ بملف واحد خفيف الاستجابة"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "FEA",
+        "Multiphysics"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 1,
+      "pushedAt": "2026-03-14T10:19:47Z",
+      "repoUrl": "https://github.com/alaamohammed864/axiom-pro",
+      "liveUrl": "https://www.instagram.com/alaamohammmadsalih/",
+      "summarizedAt": "2026-12-05T17:40:00.000Z",
+      "vercelProjectUrl": "",
+      "visualSpec": {
+        "motif": "cad-fea-mesh",
+        "accentHex": "#F59E0B",
+        "secondaryHex": "#22D3EE",
+        "modules": [
+          "index.html",
+          "FEA Solver"
+        ],
+        "seed": 791
+      }
+    }
+  ]
+}
