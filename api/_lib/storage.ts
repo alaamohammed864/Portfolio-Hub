@@ -232,7 +232,9 @@ export function mergeManualProjects(
 
       const manualImageUrl = slug.includes('zme')
         ? '/src/assets/images/zme_tank_farm_3d_1796502677629.jpg'
-        : undefined;
+        : slug.includes('yamamah')
+          ? '/src/assets/images/yamamah_station_3d_1796968871525.jpg'
+          : undefined;
 
       result.push({
         id: `manual-${idx + 1}`,
