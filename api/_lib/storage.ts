@@ -70,9 +70,48 @@ export async function readManualProjects(): Promise<ManualProjectEntry[]> {
 }
 
 /**
+ * Backfill missing or fallback cover image URLs and visual specs from static seed data
+ * so updated repository cover art committed in data/projects.seed.json is reflected even
+ * when an older projects.json snapshot already exists in Vercel Blob or local cache.
+ */
+export function enrichProjectsWithSeed(
+  projects: ProjectRecord[],
+  seedProjects: ProjectRecord[]
+): ProjectRecord[] {
+  if (!Array.isArray(seedProjects) || seedProjects.length === 0) {
+    return projects;
+  }
+
+  const seedBySlug = new Map<string, ProjectRecord>();
+  for (const seedProj of seedProjects) {
+    if (seedProj.slug) {
+      seedBySlug.set(seedProj.slug.toLowerCase(), sanitizeLoadedProject(seedProj));
+    }
+  }
+
+  return projects.map((proj) => {
+    const cleanProj = sanitizeLoadedProject(proj);
+    const seedMatch = cleanProj.slug ? seedBySlug.get(cleanProj.slug.toLowerCase()) : undefined;
+    if (!seedMatch) return cleanProj;
+
+    const shouldUseSeedImage =
+      Boolean(seedMatch.imageUrl) &&
+      (!cleanProj.imageUrl || cleanProj.imageUrl.startsWith('/api/cover?'));
+
+    return {
+      ...cleanProj,
+      ...(shouldUseSeedImage ? { imageUrl: seedMatch.imageUrl } : {}),
+      ...(!cleanProj.visualSpec && seedMatch.visualSpec ? { visualSpec: seedMatch.visualSpec } : {}),
+    };
+  });
+}
+
+/**
  * Load stored projects from Vercel Blob (primary) -> local dev cache -> static data/projects.seed.json.
  */
 export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; source: 'blob' | 'local' | 'seed' }> {
+  const seedPromise = readSeedProjects().catch(() => null);
+
   if (hasBlobToken()) {
     try {
       const { blobs } = await list({ prefix: BLOB_PROJECTS_PATH, limit: 10 });
@@ -86,11 +125,13 @@ export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; 
         if (res.ok) {
           const data = (await res.json()) as ProjectsPayload;
           if (data && Array.isArray(data.projects)) {
+            const seed = await seedPromise;
+            const loaded = data.projects.map(sanitizeLoadedProject);
             return {
               payload: {
                 updated: data.updated || new Date().toISOString(),
                 pendingCount: Number(data.pendingCount || 0),
-                projects: data.projects.map(sanitizeLoadedProject),
+                projects: seed ? enrichProjectsWithSeed(loaded, seed.projects) : loaded,
               },
               source: 'blob',
             };
@@ -106,11 +147,13 @@ export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; 
     const localRaw = await fs.readFile(LOCAL_CACHE_FILE, 'utf8');
     const localParsed = JSON.parse(localRaw) as ProjectsPayload;
     if (localParsed && Array.isArray(localParsed.projects)) {
+      const seed = await seedPromise;
+      const loaded = localParsed.projects.map(sanitizeLoadedProject);
       return {
         payload: {
           updated: localParsed.updated || new Date().toISOString(),
           pendingCount: Number(localParsed.pendingCount || 0),
-          projects: localParsed.projects.map(sanitizeLoadedProject),
+          projects: seed ? enrichProjectsWithSeed(loaded, seed.projects) : loaded,
         },
         source: 'local',
       };
@@ -119,7 +162,7 @@ export async function loadStoredProjects(): Promise<{ payload: ProjectsPayload; 
     // Local cache does not exist yet
   }
 
-  const seed = await readSeedProjects();
+  const seed = (await seedPromise) ?? (await readSeedProjects());
   return { payload: seed, source: 'seed' };
 }
 

@@ -4,7 +4,7 @@ import { collectRepoContext, fetchPublicGitHubRepos } from './_lib/github';
 import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
 import { summarizeRepository } from './_lib/llm';
 import { sanitizeErrorForClient } from './_lib/sanitize';
-import { loadStoredProjects, saveStoredProjects } from './_lib/storage';
+import { loadStoredProjects, readSeedProjects, saveStoredProjects } from './_lib/storage';
 import type { ProjectRecord, SyncRunResult } from './_lib/types';
 import { fetchVercelLiveUrls, type VercelLinkedProjectInfo } from './_lib/vercel';
 
@@ -47,8 +47,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     console.info('[api/sync] Starting sync run...');
 
-    const [{ payload: previousPayload }, githubRepos, vercelMap] = await Promise.all([
+    const [{ payload: previousPayload }, seedPayload, githubRepos, vercelMap] = await Promise.all([
       loadStoredProjects(),
+      readSeedProjects().catch(() => null),
       fetchPublicGitHubRepos(GITHUB_USERNAME, EXCLUDED_REPOS),
       fetchVercelLiveUrls().catch((err) => {
         const msg = err instanceof Error ? err.message : String(err);
@@ -62,6 +63,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     for (const proj of previousPayload.projects) {
       if (proj.slug) {
         existingBySlug.set(proj.slug.toLowerCase(), proj);
+      }
+    }
+
+    const seedImageBySlug = new Map<string, string>();
+    for (const seedProj of seedPayload?.projects || []) {
+      if (seedProj.slug && seedProj.imageUrl) {
+        seedImageBySlug.set(seedProj.slug.toLowerCase(), seedProj.imageUrl);
       }
     }
 
@@ -93,7 +101,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       if (isSamePush && hasValidSummary && existing) {
         reusedFromCache += 1;
-        let nextImageUrl = existing.imageUrl;
+        let nextImageUrl = existing.imageUrl || seedImageBySlug.get(slugKey);
         if (!nextImageUrl && !coversQuotaBlocked && coversGeneratedNow < MAX_AUTO_COVERS_PER_SYNC) {
           try {
             nextImageUrl = await generateAndSaveRepoCover(existing);
@@ -121,6 +129,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       // Enforce batch cap of 10 LLM summarizations per run for idempotency and timeout safety
       if (summarizedNow >= MAX_SUMMARIES_PER_RUN) {
         pendingCount += 1;
+        const fallbackImageUrl = existing?.imageUrl || seedImageBySlug.get(slugKey);
         if (existing) {
           updatedProjects.push({
             ...existing,
@@ -130,6 +139,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             repoUrl: repo.htmlUrl,
             liveUrl,
             vercelProjectUrl,
+            ...(fallbackImageUrl ? { imageUrl: fallbackImageUrl } : {}),
             status: liveUrl ? 'منشور' : existing.status,
           });
         } else {
@@ -151,6 +161,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             repoUrl: repo.htmlUrl,
             liveUrl,
             vercelProjectUrl,
+            ...(fallbackImageUrl ? { imageUrl: fallbackImageUrl } : {}),
             summarizedAt: null,
           });
         }
@@ -163,6 +174,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const summary = await summarizeRepository(context);
         summarizedNow += 1;
 
+        const existingOrSeedImage = existing?.imageUrl || seedImageBySlug.get(slugKey);
         const nextRecord: ProjectRecord = {
           id: `gh-${repo.id}`,
           slug: repo.name,
@@ -181,7 +193,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           repoUrl: repo.htmlUrl,
           liveUrl,
           vercelProjectUrl,
-          ...(existing?.imageUrl ? { imageUrl: existing.imageUrl } : {}),
+          ...(existingOrSeedImage ? { imageUrl: existingOrSeedImage } : {}),
           ...(summary.visualSpec
             ? { visualSpec: summary.visualSpec }
             : existing?.visualSpec
