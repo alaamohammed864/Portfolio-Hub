@@ -6,14 +6,14 @@ import {
   sanitizeHttpUrl,
   sanitizeImageUrl,
   sanitizePlainText,
-} from './sanitize';
+} from './sanitize.js';
 import {
   ALLOWED_CATEGORIES,
   type ManualProjectEntry,
   type ProjectCategory,
   type ProjectRecord,
   type ProjectsPayload,
-} from './types';
+} from './types.js';
 
 const BLOB_PROJECTS_PATH = 'projects.json';
 const LOCAL_CACHE_DIR = path.resolve(process.cwd(), '.data');
@@ -45,8 +45,14 @@ function sanitizeLoadedProject(raw: ProjectRecord): ProjectRecord {
  * Read static fallback seed projects from data/projects.seed.json.
  */
 export async function readSeedProjects(): Promise<ProjectsPayload> {
-  const seedPath = path.resolve(process.cwd(), 'data', 'projects.seed.json');
-  const raw = await fs.readFile(seedPath, 'utf8');
+  let raw: string;
+  try {
+    const seedPath = path.resolve(process.cwd(), 'data', 'projects.seed.json');
+    raw = await fs.readFile(seedPath, 'utf8');
+  } catch {
+    const fallbackUrl = new URL('../../data/projects.seed.json', import.meta.url);
+    raw = await fs.readFile(fallbackUrl, 'utf8');
+  }
   const parsed = JSON.parse(raw) as ProjectsPayload;
   return {
     updated: parsed.updated || new Date().toISOString(),
@@ -60,8 +66,14 @@ export async function readSeedProjects(): Promise<ProjectsPayload> {
  */
 export async function readManualProjects(): Promise<ManualProjectEntry[]> {
   try {
-    const manualPath = path.resolve(process.cwd(), 'data', 'manual-projects.json');
-    const raw = await fs.readFile(manualPath, 'utf8');
+    let raw: string;
+    try {
+      const manualPath = path.resolve(process.cwd(), 'data', 'manual-projects.json');
+      raw = await fs.readFile(manualPath, 'utf8');
+    } catch {
+      const fallbackUrl = new URL('../../data/manual-projects.json', import.meta.url);
+      raw = await fs.readFile(fallbackUrl, 'utf8');
+    }
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {

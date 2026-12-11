@@ -7,8 +7,8 @@ import {
   isTrustedVercelBlobUrl,
   resolveConfinedPath,
   sanitizeCoverSlug,
-} from './sanitize';
-import type { ProjectRecord } from './types';
+} from './sanitize.js';
+import type { ProjectRecord } from './types.js';
 
 const COVERS_DIR = path.resolve(process.cwd(), '.data', 'covers');
 const IMAGE_MODEL = 'gemini-3.1-flash-lite-image';

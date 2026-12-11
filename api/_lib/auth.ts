@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
-import { loadAdminConfig, saveAdminConfig } from './storage';
+import { loadAdminConfig, saveAdminConfig } from './storage.js';
 
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes

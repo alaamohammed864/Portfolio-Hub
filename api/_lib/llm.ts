@@ -1,7 +1,7 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import type { RepoSummaryContext } from './github';
-import { parseAndValidateSummary } from './sanitize';
-import { ALLOWED_CATEGORIES, VISUAL_MOTIFS, type LlmSummary } from './types';
+import type { RepoSummaryContext } from './github.js';
+import { parseAndValidateSummary } from './sanitize.js';
+import { ALLOWED_CATEGORIES, VISUAL_MOTIFS, type LlmSummary } from './types.js';
 
 const SYSTEM_INSTRUCTION = `أنت محلل برمجيات وهندسة تقنية محترف تكتب باللغة العربية الفصحى الواضحة.
 مهمتك: تحليل بيانات مستودع برمجي وإنتاج كائن JSON صارم فقط يلخص المشروع بدقة، مع توصيف بصري هندسي مستند إلى ملفات المستودع الحقيقية.

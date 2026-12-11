@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { enrichProjectsWithSeed, mergeManualProjects, readSeedProjects } from './storage';
-import type { ProjectRecord } from './types';
+import { enrichProjectsWithSeed, mergeManualProjects, readSeedProjects } from './storage.js';
+import type { ProjectRecord } from './types.js';
 
 function makeProject(overrides: Partial<ProjectRecord> = {}): ProjectRecord {
   return {

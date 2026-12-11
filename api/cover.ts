@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import fs from 'node:fs/promises';
-import { findBlobCoverUrl, findLocalCoverFile } from './_lib/imageGen';
-import { isTrustedVercelBlobUrl, sanitizeCoverSlug } from './_lib/sanitize';
+import { findBlobCoverUrl, findLocalCoverFile } from './_lib/imageGen.js';
+import { isTrustedVercelBlobUrl, sanitizeCoverSlug } from './_lib/sanitize.js';
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 

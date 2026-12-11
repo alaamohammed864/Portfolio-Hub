@@ -1,4 +1,4 @@
-import { sanitizeHttpUrl } from './sanitize';
+import { sanitizeHttpUrl } from './sanitize.js';
 
 const VERCEL_API_BASE = 'https://api.vercel.com';
 const DEFAULT_VERCEL_TEAM_SLUG = 'alaamohammed864s-projects';

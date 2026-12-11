@@ -7,7 +7,7 @@ import {
   getAdminAuthState,
   recordAdminLoginFailure,
   verifyAdminSessionToken,
-} from './_lib/auth';
+} from './_lib/auth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');

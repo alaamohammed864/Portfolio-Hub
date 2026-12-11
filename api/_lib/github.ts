@@ -1,4 +1,4 @@
-import { sanitizeHttpUrl, sanitizePlainText } from './sanitize';
+import { sanitizeHttpUrl, sanitizePlainText } from './sanitize.js';
 
 export interface GitHubRepoMeta {
   id: number;

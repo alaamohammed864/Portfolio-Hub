@@ -12,7 +12,7 @@ import {
   sanitizeHttpUrl,
   sanitizeImageUrl,
   sanitizePlainText,
-} from './sanitize';
+} from './sanitize.js';
 
 test('sanitizePlainText strips HTML tags and control characters', () => {
   const dirty = '<script>alert(1)</script> مرحباً <b>بالعالم</b>\u0007';

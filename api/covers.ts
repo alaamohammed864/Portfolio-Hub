@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { isSyncRequestAuthorized } from './_lib/auth';
-import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
-import { sanitizeErrorForClient } from './_lib/sanitize';
-import { loadStoredProjects, saveStoredProjects } from './_lib/storage';
+import { isSyncRequestAuthorized } from './_lib/auth.js';
+import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen.js';
+import { sanitizeErrorForClient } from './_lib/sanitize.js';
+import { loadStoredProjects, saveStoredProjects } from './_lib/storage.js';
 
 const MAX_COVERS_PER_BATCH = 6;
 

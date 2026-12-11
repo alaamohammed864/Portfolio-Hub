@@ -12,7 +12,7 @@ import {
   recordAdminLoginFailure,
   verifyAdminSessionToken,
   verifyPasswordScrypt,
-} from './auth';
+} from './auth.js';
 
 function mockReq(headers: Record<string, string> = {}, remoteAddress = '127.0.0.1'): IncomingMessage {
   return {

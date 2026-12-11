@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { isSyncRequestAuthorized } from './_lib/auth';
-import { collectRepoContext, fetchPublicGitHubRepos } from './_lib/github';
-import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen';
-import { summarizeRepository } from './_lib/llm';
-import { sanitizeErrorForClient } from './_lib/sanitize';
-import { loadStoredProjects, readSeedProjects, saveStoredProjects } from './_lib/storage';
-import type { ProjectRecord, SyncRunResult } from './_lib/types';
-import { fetchVercelLiveUrls, type VercelLinkedProjectInfo } from './_lib/vercel';
+import { isSyncRequestAuthorized } from './_lib/auth.js';
+import { collectRepoContext, fetchPublicGitHubRepos } from './_lib/github.js';
+import { generateAndSaveRepoCover, isQuotaOrPaidKeyError } from './_lib/imageGen.js';
+import { summarizeRepository } from './_lib/llm.js';
+import { sanitizeErrorForClient } from './_lib/sanitize.js';
+import { loadStoredProjects, readSeedProjects, saveStoredProjects } from './_lib/storage.js';
+import type { ProjectRecord, SyncRunResult } from './_lib/types.js';
+import { fetchVercelLiveUrls, type VercelLinkedProjectInfo } from './_lib/vercel.js';
 
 const MAX_SUMMARIES_PER_RUN = 10;
 const MAX_AUTO_COVERS_PER_SYNC = 3;

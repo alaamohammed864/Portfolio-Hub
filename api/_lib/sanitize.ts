@@ -6,7 +6,7 @@ import {
   type ProjectCategory,
   type VisualMotif,
   type VisualSpec,
-} from './types';
+} from './types.js';
 
 /**
  * Strip HTML tags and control characters from untrusted text (READMEs, repo descriptions, LLM responses)
