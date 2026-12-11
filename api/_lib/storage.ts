@@ -312,11 +312,23 @@ export function mergeManualProjects(
             }
           : undefined;
 
-      const manualImageUrl = slug.includes('zme')
-        ? '/src/assets/images/zme_tank_farm_3d_1796502677629.jpg'
-        : slug.includes('yamamah')
-          ? '/src/assets/images/yamamah_station_3d_1796968871525.jpg'
-          : undefined;
+      const explicitImageUrl = sanitizeImageUrl(entry.imageUrl);
+      const manualImageUrl = explicitImageUrl
+        ? explicitImageUrl
+        : slug.includes('zme')
+          ? '/src/assets/images/zme_tank_farm_3d_1796502677629.jpg'
+          : slug.includes('yamamah')
+            ? '/src/assets/images/yamamah_station_3d_1796968871525.jpg'
+            : undefined;
+
+      const cleanLanguage = entry.language ? sanitizePlainText(entry.language, 40) : 'غير محدد';
+      const cleanUsage = entry.usage ? sanitizePlainText(entry.usage, 400) : '';
+      const cleanBenefits = entry.benefits ? sanitizePlainText(entry.benefits, 400) : '';
+      const cleanFeatures = Array.isArray(entry.features)
+        ? entry.features.map((f) => sanitizePlainText(f, 160)).filter(Boolean)
+        : [];
+      const cleanPushedAt =
+        entry.pushedAt && !Number.isNaN(Date.parse(entry.pushedAt)) ? entry.pushedAt : null;
 
       result.push({
         id: `manual-${idx + 1}`,
@@ -330,15 +342,15 @@ export function mergeManualProjects(
             : slug.includes('yamamah')
               ? 'نموذج هندسي لمحطة اليمامة ووحدات المعالجة والخزانات'
               : ''),
-        usage: '',
-        benefits: '',
-        features: [],
+        usage: cleanUsage,
+        benefits: cleanBenefits,
+        features: cleanFeatures,
         tech: tags.length > 0 ? tags : slug.includes('zme') ? ['3D Twin', 'هندسة'] : ['نمذجة', 'هندسة'],
         category: category || (slug.includes('zme') || slug.includes('yamamah') ? 'محاكاة هندسية' : ''),
         status: liveUrl ? 'منشور' : 'تطبيق هاتف',
-        language: 'غير محدد',
+        language: cleanLanguage || 'غير محدد',
         stars: 0,
-        pushedAt: null,
+        pushedAt: cleanPushedAt,
         repoUrl,
         liveUrl,
         vercelProjectUrl: derivedVercelUrl,

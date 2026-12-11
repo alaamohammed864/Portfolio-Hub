@@ -1,4 +1,4 @@
-import { Code2, ExternalLink, Mail, Rocket, Triangle } from 'lucide-react';
+import { Box, Briefcase, Code2, ExternalLink, Mail, Rocket, Triangle, Video } from 'lucide-react';
 import type { UiLanguage } from '../types/portfolio';
 import { VERCEL_PROJECTS_DASHBOARD } from '../utils/portfolio';
 
@@ -24,30 +24,60 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
               </h2>
               <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#50677e] dark:text-[#c0d0df]">
                 {isAr
-                  ? 'مهندس نفط وطاقة ومطور أنظمة ويب متكاملة، أركّز على تحويل المفاهيم الهندسية المعقدة في المصافي والمضخات والسلامة الصناعية إلى تطبيقات تفاعلية ثلاثية الأبعاد ومنصات تعليمية تعمل بسلاسة في المتصفح.'
-                  : 'Petroleum & Energy Engineer and Full-Stack Developer transforming refinery systems, pump hydraulics, and industrial safety workflows into interactive 3D web simulations and educational platforms.'}
+                  ? 'مهندس مواد (جامعة البصرة — 2024) ومشرف سلامة ومساعد مشاريع في حقول نفط البصرة (حقل بن عمر، محطة اليمامة، مستودع PS1، محطة عزل غاز اللحيس)، ومطور أنظمة ويب هندسية ثلاثية الأبعاد وتطبيقات أندرويد.'
+                  : 'Materials Engineer (Basra University 2024) and Safety Supervisor across Basra Oil Fields (Bin Omar, Al-Yamama, PS1, Lahis), building interactive 3D engineering twins, CAD/FEA web systems, and Android apps.'}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <a
                   href="https://github.com/alaamohammed864"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[25px] border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
                 >
-                  <Code2 className="h-4 w-4 text-[#08baf4]" aria-hidden="true" />
-                  <span>GitHub (alaamohammed864)</span>
+                  <Code2 className="h-3.5 w-3.5 text-[#08baf4]" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
 
                 <a
                   href={VERCEL_PROJECTS_DASHBOARD}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[25px] border border-[#08baf4]/50 bg-[#08baf4]/15 px-4 py-2 text-xs font-semibold text-[#087cf0] hover:bg-[#08baf4] hover:text-[#031426] dark:text-[#5bdfff] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[25px] border border-[#08baf4]/50 bg-[#08baf4]/15 px-3.5 py-2 text-xs font-semibold text-[#087cf0] hover:bg-[#08baf4] hover:text-[#031426] dark:text-[#5bdfff] transition-colors"
                 >
-                  <Triangle className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <span>{isAr ? 'كل المشاريع على Vercel' : 'All Vercel Projects'}</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Triangle className="h-3 w-3 fill-current" aria-hidden="true" />
+                  <span>{isAr ? 'مشاريع Vercel' : 'Vercel Projects'}</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+
+                <a
+                  href="https://www.youtube.com/@alaa-bc8dc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                >
+                  <Video className="h-3.5 w-3.5 text-[#ffc44d]" aria-hidden="true" />
+                  <span>{isAr ? 'YouTube (91 محاضرة)' : 'YouTube'}</span>
+                </a>
+
+                <a
+                  href="https://grabcad.com/alaa.mohaamed-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                >
+                  <Box className="h-3.5 w-3.5 text-[#34d399]" aria-hidden="true" />
+                  <span>GrabCAD</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/alaa-mohammed-saleh-72a52833a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                >
+                  <Briefcase className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
+                  <span>LinkedIn</span>
                 </a>
               </div>
             </div>
@@ -66,23 +96,23 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
 
               <div className="rounded-[11px] border border-slate-200 bg-white p-3.5 dark:border-[#24445f] dark:bg-[#0a2038]">
                 <h3 className="text-xs sm:text-sm font-bold text-[#10243a] dark:text-[#f4f8ff]">
-                  {isAr ? '02. أنظمة النفط والطاقة' : '02. Energy Systems'}
+                  {isAr ? '02. حقول النفط والسلامة' : '02. Oilfields & HSE'}
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-[#50677e] dark:text-[#9fb4ca]">
                   {isAr
-                    ? 'أكاديمية المضخات وتصاريح العمل الآمنة والسلامة ISO 45001.'
-                    : 'Centrifugal pump simulators, PTW, and HSE platforms.'}
+                    ? 'أكاديمية المضخات، تصاريح العمل PTW، ومعايير السلامة في حقول البصرة.'
+                    : 'Pump systems, PTW automation, and Basra oilfield HSE supervision.'}
                 </p>
               </div>
 
               <div className="rounded-[11px] border border-slate-200 bg-white p-3.5 dark:border-[#24445f] dark:bg-[#0a2038]">
                 <h3 className="text-xs sm:text-sm font-bold text-[#10243a] dark:text-[#f4f8ff]">
-                  {isAr ? '03. التعليم والتشخيص' : '03. EdTech & 3D'}
+                  {isAr ? '03. هندسة المواد والـ CAD' : '03. Materials & CAD'}
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-[#50677e] dark:text-[#9fb4ca]">
                   {isAr
-                    ? 'تطبيقات تعليمية عربية مثل عدسة التشريح ومنصات التدريب.'
-                    : 'Arabic educational web & offline Android apps.'}
+                    ? 'تحليل المواد وFEA (ANSYS / SolidWorks / AutoCAD) وتطبيقات الأندرويد.'
+                    : 'Material forensics, FEA/CAD modeling, and offline Android apps.'}
                 </p>
               </div>
             </div>
@@ -125,12 +155,12 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
         </div>
 
         {/* Platform Icon Links */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <a
             href="https://www.instagram.com/alaamohammmadsalih/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={isAr ? 'التواصل المباشر' : 'Direct Contact'}
+            aria-label="Instagram"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
@@ -152,6 +182,24 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
             className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
           >
             <Triangle className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+          </a>
+          <a
+            href="https://www.youtube.com/@alaa-bc8dc"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+          >
+            <Video className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/alaa-mohammed-saleh-72a52833a"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+          >
+            <Briefcase className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 

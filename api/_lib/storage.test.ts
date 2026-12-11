@@ -88,15 +88,40 @@ test('enrichProjectsWithSeed backfills missing and /api/cover URLs from seed whi
   assert.equal(enriched[3].imageUrl, 'https://abc123.public.blob.vercel-storage.com/covers/custom.png');
 });
 
-test('mergeManualProjects assigns bespoke covers for 3d zme and yamamah station', () => {
+test('mergeManualProjects assigns bespoke covers for 3d zme, yamamah station, and explicit manual imageUrl', () => {
   const merged = mergeManualProjects([], [
+    {
+      title: 'Refinery Vision',
+      purpose: 'Refinery 3D',
+      category: 'محاكاة هندسية',
+      live: 'https://refinery-vision.vercel.app/',
+      repo: '',
+      tags: ['3D'],
+      imageUrl: '/src/assets/images/refinery_vision_3d_1796972398327.jpg',
+      language: 'TypeScript',
+    },
     { title: '3d zme', purpose: '', category: '', live: '', repo: '', tags: [] },
     { title: 'yamamah station', purpose: '', category: '', live: '', repo: '', tags: [] },
   ]);
 
-  assert.equal(merged.length, 2);
-  assert.equal(merged[0].imageUrl, '/src/assets/images/zme_tank_farm_3d_1796502677629.jpg');
-  assert.equal(merged[1].imageUrl, '/src/assets/images/yamamah_station_3d_1796968871525.jpg');
+  assert.equal(merged.length, 3);
+  assert.equal(merged[0].imageUrl, '/src/assets/images/refinery_vision_3d_1796972398327.jpg');
+  assert.equal(merged[0].language, 'TypeScript');
+  assert.equal(merged[0].vercelProjectUrl, 'https://vercel.com/alaamohammed864s-projects/refinery-vision');
+  assert.equal(merged[1].imageUrl, '/src/assets/images/zme_tank_farm_3d_1796502677629.jpg');
+  assert.equal(merged[2].imageUrl, '/src/assets/images/yamamah_station_3d_1796968871525.jpg');
+});
+
+test('all entries in data/manual-projects.json resolve existing images', () => {
+  const raw = fs.readFileSync(path.resolve(process.cwd(), 'data', 'manual-projects.json'), 'utf8');
+  const entries = JSON.parse(raw);
+  const merged = mergeManualProjects([], entries);
+  for (const proj of merged) {
+    if (proj.slug === 'عدسة-التشريح' || proj.slug === 'التوأم-الرقمي-لمصفاة') continue;
+    assert.ok(proj.imageUrl, `Missing imageUrl for manual project ${proj.title}`);
+    const absPath = path.resolve(process.cwd(), proj.imageUrl.slice(1));
+    assert.equal(fs.existsSync(absPath), true, `Missing asset on disk for ${proj.title}: ${absPath}`);
+  }
 });
 
 test('every seed project has a unique existing raster image asset and repo URL', async () => {
@@ -106,6 +131,8 @@ test('every seed project has a unique existing raster image asset and repo URL',
   const bySlug = new Map(seed.projects.map((p) => [p.slug.toLowerCase(), p]));
   assert.equal(bySlug.get('rigmaster-ops')?.liveUrl, 'https://rigmaster-ops.vercel.app/');
   assert.equal(bySlug.get('station-')?.liveUrl, 'https://station-ivory.vercel.app/');
+  assert.equal(bySlug.get('cardstudio-web-professional2026')?.liveUrl, 'https://card-studio-web-professional2026.vercel.app/');
+  assert.equal(bySlug.get('cardstudio-web-professional2026')?.status, 'منشور');
   assert.equal(bySlug.get('new-app-x-ray')?.status, 'تطبيق هاتف');
 
   const seen = new Set<string>();

@@ -83,6 +83,12 @@ export interface ManualProjectEntry {
   live: string;
   repo: string;
   tags: string[];
+  imageUrl?: string;
+  language?: string;
+  usage?: string;
+  benefits?: string;
+  features?: string[];
+  pushedAt?: string;
 }
 
 export interface ProjectsPayload {
