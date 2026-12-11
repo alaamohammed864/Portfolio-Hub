@@ -66,10 +66,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }
 
-    const seedImageBySlug = new Map<string, string>();
+    const seedBySlug = new Map<string, ProjectRecord>();
     for (const seedProj of seedPayload?.projects || []) {
-      if (seedProj.slug && seedProj.imageUrl) {
-        seedImageBySlug.set(seedProj.slug.toLowerCase(), seedProj.imageUrl);
+      if (seedProj.slug) {
+        seedBySlug.set(seedProj.slug.toLowerCase(), seedProj);
       }
     }
 
@@ -85,12 +85,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     for (const repo of githubRepos) {
       const slugKey = repo.name.toLowerCase();
       const fullKey = repo.fullName.toLowerCase();
+      const seedRecord = seedBySlug.get(slugKey);
       const vercelInfo = vercelMap.get(fullKey) || vercelMap.get(slugKey);
       const vercelUrl = vercelInfo?.liveUrl || '';
-      const liveUrl = vercelUrl || repo.homepage || '';
+      const cleanHomepage =
+        repo.homepage && !repo.homepage.includes('instagram.com') ? repo.homepage : '';
+      const liveUrl = vercelUrl || cleanHomepage || seedRecord?.liveUrl || '';
       const existing = existingBySlug.get(slugKey);
       const vercelProjectUrl =
-        vercelInfo?.vercelProjectUrl || deriveVercelDashboardUrl(liveUrl, existing?.vercelProjectUrl);
+        vercelInfo?.vercelProjectUrl ||
+        deriveVercelDashboardUrl(liveUrl, existing?.vercelProjectUrl || seedRecord?.vercelProjectUrl);
 
       if (vercelUrl || vercelProjectUrl) {
         vercelLinkedCount += 1;
@@ -101,7 +105,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       if (isSamePush && hasValidSummary && existing) {
         reusedFromCache += 1;
-        let nextImageUrl = existing.imageUrl || seedImageBySlug.get(slugKey);
+        let nextImageUrl = existing.imageUrl || seedRecord?.imageUrl;
         if (!nextImageUrl && !coversQuotaBlocked && coversGeneratedNow < MAX_AUTO_COVERS_PER_SYNC) {
           try {
             nextImageUrl = await generateAndSaveRepoCover(existing);
@@ -121,7 +125,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           liveUrl,
           vercelProjectUrl,
           ...(nextImageUrl ? { imageUrl: nextImageUrl } : {}),
-          status: liveUrl ? 'منشور' : existing.status,
+          status: liveUrl ? 'منشور' : 'تطبيق هاتف',
         });
         continue;
       }
@@ -129,7 +133,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       // Enforce batch cap of 10 LLM summarizations per run for idempotency and timeout safety
       if (summarizedNow >= MAX_SUMMARIES_PER_RUN) {
         pendingCount += 1;
-        const fallbackImageUrl = existing?.imageUrl || seedImageBySlug.get(slugKey);
+        const fallbackImageUrl = existing?.imageUrl || seedRecord?.imageUrl;
         if (existing) {
           updatedProjects.push({
             ...existing,
@@ -140,7 +144,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             liveUrl,
             vercelProjectUrl,
             ...(fallbackImageUrl ? { imageUrl: fallbackImageUrl } : {}),
-            status: liveUrl ? 'منشور' : existing.status,
+            status: liveUrl ? 'منشور' : 'تطبيق هاتف',
           });
         } else {
           updatedProjects.push({
@@ -154,7 +158,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             features: [],
             tech: [repo.language, ...repo.topics].filter(Boolean),
             category: 'تجريبي',
-            status: liveUrl ? 'منشور' : 'قيد التلخيص',
+            status: liveUrl ? 'منشور' : 'تطبيق هاتف',
             language: repo.language,
             stars: repo.stars,
             pushedAt: repo.pushedAt,
@@ -174,7 +178,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const summary = await summarizeRepository(context);
         summarizedNow += 1;
 
-        const existingOrSeedImage = existing?.imageUrl || seedImageBySlug.get(slugKey);
+        const existingOrSeedImage = existing?.imageUrl || seedRecord?.imageUrl;
         const nextRecord: ProjectRecord = {
           id: `gh-${repo.id}`,
           slug: repo.name,
@@ -186,7 +190,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           features: summary.features,
           tech: summary.tech.length > 0 ? summary.tech : [repo.language, ...repo.topics].filter(Boolean),
           category: summary.category,
-          status: liveUrl ? 'منشور' : summary.status,
+          status: liveUrl ? 'منشور' : 'تطبيق هاتف',
           language: repo.language,
           stars: repo.stars,
           pushedAt: repo.pushedAt,

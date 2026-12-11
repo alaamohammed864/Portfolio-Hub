@@ -6,6 +6,7 @@ import {
   extractAvailableLanguages,
   filterAndSortProjects,
   formatIsoDateShort,
+  getProjectDeploymentInfo,
   getSafeExternalUrl,
   getVercelProjectLink,
   selectFeaturedProjects,
@@ -85,6 +86,24 @@ test('getVercelProjectLink derives Vercel team dashboard URL from live *.vercel.
     'https://vercel.com/alaamohammed864s-projects/varnholt-refinery-digital-twin'
   );
   assert.equal(getVercelProjectLink(SAMPLE_PROJECTS[2]), '');
+});
+
+test('getProjectDeploymentInfo distinguishes Vercel sites, other web sites, and mobile apps', () => {
+  const vercelInfo = getProjectDeploymentInfo(SAMPLE_PROJECTS[0]);
+  assert.equal(vercelInfo.kind, 'vercel');
+  assert.equal(vercelInfo.hostLabel, 'varnholt-refinery-digital-twin.vercel.app');
+
+  const webInfo = getProjectDeploymentInfo({
+    ...SAMPLE_PROJECTS[2],
+    liveUrl: 'https://alaamohammed864.github.io/Came-partial/',
+  });
+  assert.equal(webInfo.kind, 'web');
+  assert.equal(webInfo.hostLabel, 'alaamohammed864.github.io');
+
+  const mobileInfo = getProjectDeploymentInfo(SAMPLE_PROJECTS[2]);
+  assert.equal(mobileInfo.kind, 'mobile');
+  assert.equal(mobileInfo.hostLabel, '');
+  assert.equal(mobileInfo.repoUrl, 'https://github.com/alaamohammed864/New-app-x-ray');
 });
 
 test('computePortfolioStats calculates counts accurately', () => {

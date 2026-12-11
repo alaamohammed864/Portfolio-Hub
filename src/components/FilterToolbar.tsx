@@ -135,8 +135,8 @@ export function FilterToolbar({
             className="w-full appearance-none rounded-[24px] border border-slate-300 bg-white py-2.5 ps-4 pe-9 text-xs font-medium text-[#10243a] focus:border-[#08baf4] focus:outline-none dark:border-[#2a4966] dark:bg-[#071b30] dark:text-[#eaf5ff]"
           >
             <option value="all">{isAr ? 'الكل' : 'All Status'}</option>
-            <option value="live">{isAr ? 'مباشر على Vercel' : 'Live Sites'}</option>
-            <option value="repo-only">{isAr ? 'مستودع GitHub فقط' : 'Repo Only'}</option>
+            <option value="live">{isAr ? 'منشور على Vercel / ويب' : 'Live on Vercel / Web'}</option>
+            <option value="repo-only">{isAr ? 'تطبيقات هاتف (GitHub)' : 'Mobile Apps (GitHub)'}</option>
           </select>
           <ChevronDown
             className="pointer-events-none absolute end-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"

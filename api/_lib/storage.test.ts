@@ -32,6 +32,9 @@ test('enrichProjectsWithSeed backfills missing and /api/cover URLs from seed whi
   const seedProjects: ProjectRecord[] = [
     makeProject({
       slug: 'refinery-v3',
+      liveUrl: 'https://refinery-v3.vercel.app',
+      vercelProjectUrl: 'https://vercel.com/alaamohammed864s-projects/refinery-v3',
+      status: 'منشور',
       imageUrl: '/src/assets/images/refinery_pid_hmi_v3_1796968729453.jpg',
       visualSpec: {
         motif: 'refinery-pid',
@@ -43,17 +46,29 @@ test('enrichProjectsWithSeed backfills missing and /api/cover URLs from seed whi
     }),
     makeProject({
       slug: 'new-refinery',
+      status: 'تطبيق هاتف',
       imageUrl: '/src/assets/images/new_refinery_meshopt_1796968729239.jpg',
     }),
     makeProject({
       slug: 'custom-blob-repo',
       imageUrl: '/src/assets/images/app_pumps_blueprint_1796968750865.jpg',
     }),
+    makeProject({
+      slug: 'rigmaster-ops',
+      liveUrl: 'https://rigmaster-ops.vercel.app',
+      vercelProjectUrl: 'https://vercel.com/alaamohammed864s-projects/rigmaster-ops',
+      status: 'منشور',
+      imageUrl: '/src/assets/images/rigmaster_ops_hoisting_1796970777831.jpg',
+    }),
   ];
 
   const blobProjects: ProjectRecord[] = [
-    makeProject({ slug: 'refinery-v3', imageUrl: undefined }),
-    makeProject({ slug: 'new-refinery', imageUrl: '/api/cover?slug=new-refinery' }),
+    makeProject({ slug: 'refinery-v3', liveUrl: '', imageUrl: undefined }),
+    makeProject({
+      slug: 'new-refinery',
+      liveUrl: 'https://www.instagram.com/alaamohammmadsalih/',
+      imageUrl: '/api/cover?slug=new-refinery',
+    }),
     makeProject({
       slug: 'custom-blob-repo',
       imageUrl: 'https://abc123.public.blob.vercel-storage.com/covers/custom.png',
@@ -61,10 +76,16 @@ test('enrichProjectsWithSeed backfills missing and /api/cover URLs from seed whi
   ];
 
   const enriched = enrichProjectsWithSeed(blobProjects, seedProjects);
-  assert.equal(enriched[0].imageUrl, '/src/assets/images/refinery_pid_hmi_v3_1796968729453.jpg');
-  assert.equal(enriched[0].visualSpec?.motif, 'refinery-pid');
-  assert.equal(enriched[1].imageUrl, '/src/assets/images/new_refinery_meshopt_1796968729239.jpg');
-  assert.equal(enriched[2].imageUrl, 'https://abc123.public.blob.vercel-storage.com/covers/custom.png');
+  assert.equal(enriched.length, 4);
+  assert.equal(enriched[0].slug, 'rigmaster-ops');
+  assert.equal(enriched[0].liveUrl, 'https://rigmaster-ops.vercel.app/');
+  assert.equal(enriched[1].imageUrl, '/src/assets/images/refinery_pid_hmi_v3_1796968729453.jpg');
+  assert.equal(enriched[1].liveUrl, 'https://refinery-v3.vercel.app/');
+  assert.equal(enriched[1].visualSpec?.motif, 'refinery-pid');
+  assert.equal(enriched[2].imageUrl, '/src/assets/images/new_refinery_meshopt_1796968729239.jpg');
+  assert.equal(enriched[2].liveUrl, '');
+  assert.equal(enriched[2].status, 'تطبيق هاتف');
+  assert.equal(enriched[3].imageUrl, 'https://abc123.public.blob.vercel-storage.com/covers/custom.png');
 });
 
 test('mergeManualProjects assigns bespoke covers for 3d zme and yamamah station', () => {
@@ -78,12 +99,18 @@ test('mergeManualProjects assigns bespoke covers for 3d zme and yamamah station'
   assert.equal(merged[1].imageUrl, '/src/assets/images/yamamah_station_3d_1796968871525.jpg');
 });
 
-test('every seed project has a unique existing raster image asset', async () => {
+test('every seed project has a unique existing raster image asset and repo URL', async () => {
   const seed = await readSeedProjects();
-  assert.equal(seed.projects.length, 55);
+  assert.equal(seed.projects.length, 57);
+
+  const bySlug = new Map(seed.projects.map((p) => [p.slug.toLowerCase(), p]));
+  assert.equal(bySlug.get('rigmaster-ops')?.liveUrl, 'https://rigmaster-ops.vercel.app/');
+  assert.equal(bySlug.get('station-')?.liveUrl, 'https://station-ivory.vercel.app/');
+  assert.equal(bySlug.get('new-app-x-ray')?.status, 'تطبيق هاتف');
 
   const seen = new Set<string>();
   for (const proj of seed.projects) {
+    assert.ok(proj.repoUrl.startsWith('https://github.com/alaamohammed864/'), `Missing GitHub URL on ${proj.slug}`);
     assert.ok(proj.imageUrl, `Missing imageUrl on ${proj.slug}`);
     assert.ok(proj.imageUrl.startsWith('/src/assets/images/'), `Unexpected imageUrl on ${proj.slug}: ${proj.imageUrl}`);
     assert.equal(seen.has(proj.imageUrl), false, `Duplicate imageUrl ${proj.imageUrl}`);

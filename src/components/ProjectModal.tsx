@@ -1,10 +1,9 @@
-import { Code2, ExternalLink, Triangle, X } from 'lucide-react';
+import { Code2, ExternalLink, Globe, Smartphone, Triangle, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { PortfolioProject, UiLanguage } from '../types/portfolio';
 import {
   formatDisplayDate,
-  getSafeExternalUrl,
-  getVercelProjectLink,
+  getProjectDeploymentInfo,
 } from '../utils/portfolio';
 import { ProjectVisual } from './ProjectVisual';
 
@@ -33,9 +32,19 @@ export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
-  const liveUrl = getSafeExternalUrl(project.liveUrl);
-  const repoUrl = getSafeExternalUrl(project.repoUrl);
-  const vercelUrl = getVercelProjectLink(project);
+  const { kind, liveUrl, vercelUrl, repoUrl } = getProjectDeploymentInfo(project);
+  const deploymentStatusLabel =
+    kind === 'vercel'
+      ? isAr
+        ? 'منشور على Vercel'
+        : 'Published on Vercel'
+      : kind === 'web'
+        ? isAr
+          ? 'منشور على الويب'
+          : 'Published on Web'
+        : isAr
+          ? 'تطبيق هاتف'
+          : 'Mobile App';
 
   return (
     <div
@@ -69,7 +78,20 @@ export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
             <span className="rounded-[14px] border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-sky-700 dark:border-[#145d7e] dark:bg-[#073653] dark:text-[#5bdfff]">
               {project.category || (isAr ? 'غير مصنف' : 'Uncategorized')}
             </span>
-            <span>{project.status || (isAr ? 'نشط' : 'Active')}</span>
+            <span
+              className={
+                kind === 'mobile'
+                  ? 'inline-flex items-center gap-1 rounded-[14px] border border-[#2d76a8] bg-[#072642]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#087cf0] dark:bg-[#061c34] dark:text-[#9be4ff]'
+                  : 'inline-flex items-center gap-1 rounded-[14px] border border-[#08b95f]/60 bg-[#064b2b]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] dark:bg-[#064b2b] dark:text-[#9bffd0]'
+              }
+            >
+              {kind === 'mobile' ? (
+                <Smartphone className="h-3 w-3 shrink-0" aria-hidden="true" />
+              ) : (
+                <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
+              )}
+              <span>{deploymentStatusLabel}</span>
+            </span>
             {project.language && project.language !== 'غير محدد' && (
               <>
                 <span aria-hidden="true">·</span>
@@ -160,6 +182,96 @@ export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
                 </div>
               </div>
             )}
+
+            {/* Deployment & Repository Links Breakdown */}
+            <div className="rounded-[12px] border border-slate-200 bg-slate-50/80 p-3.5 dark:border-[#183b5a] dark:bg-[#041629]">
+              <h3 className="text-xs font-semibold text-[#087cf0] dark:text-[#08baf4]">
+                {isAr ? 'حالة النشر والربط مع GitHub و Vercel' : 'Deployment & Repository Links'}
+              </h3>
+              <dl className="mt-2 space-y-1.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <dt className="text-[#5d7288] dark:text-[#9fb4ca]">
+                    {isAr ? 'نوع التطبيق:' : 'Distribution:'}
+                  </dt>
+                  <dd className="font-semibold text-[#10243a] dark:text-[#f4f8ff]">
+                    {kind === 'vercel'
+                      ? isAr
+                        ? 'موقع ويب منشور على vercel.com'
+                        : 'Web app deployed on vercel.com'
+                      : kind === 'web'
+                        ? isAr
+                          ? 'موقع ويب مباشر'
+                          : 'Live web deployment'
+                        : isAr
+                          ? 'تطبيق هاتف (غير منشور كموقع على Vercel)'
+                          : 'Mobile App (GitHub repository)'}
+                  </dd>
+                </div>
+
+                {repoUrl && (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <dt className="text-[#5d7288] dark:text-[#9fb4ca]">
+                      {isAr ? 'مستودع GitHub:' : 'GitHub Repo:'}
+                    </dt>
+                    <dd className="min-w-0 max-w-full">
+                      <a
+                        href={repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="block truncate font-mono text-[11px] text-[#087cf0] hover:underline dark:text-[#38bdf8]"
+                      >
+                        {repoUrl}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+
+                {liveUrl && (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <dt className="text-[#5d7288] dark:text-[#9fb4ca]">
+                      {kind === 'vercel'
+                        ? isAr
+                          ? 'الموقع على Vercel:'
+                          : 'Vercel Site:'
+                        : isAr
+                          ? 'رابط الموقع:'
+                          : 'Live URL:'}
+                    </dt>
+                    <dd className="min-w-0 max-w-full">
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="block truncate font-mono text-[11px] text-[#059669] hover:underline dark:text-[#00df7c]"
+                      >
+                        {liveUrl}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+
+                {vercelUrl && (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <dt className="text-[#5d7288] dark:text-[#9fb4ca]">
+                      {isAr ? 'لوحة Vercel:' : 'Vercel Project:'}
+                    </dt>
+                    <dd className="min-w-0 max-w-full">
+                      <a
+                        href={vercelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="block truncate font-mono text-[11px] text-[#087cf0] hover:underline dark:text-[#38bdf8]"
+                      >
+                        {vercelUrl}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
           </div>
 
           {/* Direct Links Row */}

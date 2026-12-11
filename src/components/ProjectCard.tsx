@@ -1,9 +1,6 @@
-import { Code2, ExternalLink, Triangle } from 'lucide-react';
+import { Code2, ExternalLink, Globe, Smartphone, Triangle } from 'lucide-react';
 import type { PortfolioProject, UiLanguage } from '../types/portfolio';
-import {
-  getSafeExternalUrl,
-  getVercelProjectLink,
-} from '../utils/portfolio';
+import { getProjectDeploymentInfo } from '../utils/portfolio';
 import { ProjectVisual } from './ProjectVisual';
 
 interface ProjectCardProps {
@@ -14,9 +11,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, lang, onSelect }: ProjectCardProps) {
   const isAr = lang === 'ar';
-  const liveUrl = getSafeExternalUrl(project.liveUrl);
-  const repoUrl = getSafeExternalUrl(project.repoUrl);
-  const vercelUrl = getVercelProjectLink(project);
+  const { kind, liveUrl, vercelUrl, repoUrl, hostLabel } = getProjectDeploymentInfo(project);
   const displayTags = [
     ...(project.category && project.category !== 'أخرى' ? [project.category] : []),
     ...project.tech,
@@ -38,10 +33,20 @@ export function ProjectCard({ project, lang, onSelect }: ProjectCardProps) {
         >
           <ProjectVisual project={project} size="card" />
 
-          {liveUrl && (
+          {kind === 'vercel' ? (
             <span className="absolute top-[9px] right-[9px] z-[2] inline-flex items-center gap-1.5 rounded-[20px] border border-[#08b95f] bg-[#064b2bdf] px-2.5 py-[4px] text-[11px] font-semibold text-[#9bffd0]">
               <span className="h-2 w-2 rounded-full bg-[#00ee80]" aria-hidden="true" />
-              <span>{isAr ? 'مباشر' : 'Live'}</span>
+              <span>{isAr ? 'مباشر · Vercel' : 'Live · Vercel'}</span>
+            </span>
+          ) : kind === 'web' ? (
+            <span className="absolute top-[9px] right-[9px] z-[2] inline-flex items-center gap-1.5 rounded-[20px] border border-emerald-400/70 bg-[#053b4bde] px-2.5 py-[4px] text-[11px] font-semibold text-emerald-200">
+              <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{isAr ? 'مباشر · ويب' : 'Live · Web'}</span>
+            </span>
+          ) : (
+            <span className="absolute top-[9px] right-[9px] z-[2] inline-flex items-center gap-1.5 rounded-[20px] border border-[#2d76a8] bg-[#061c34e6] px-2.5 py-[4px] text-[11px] font-semibold text-[#9be4ff]">
+              <Smartphone className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              <span>{isAr ? 'تطبيق هاتف' : 'Mobile App'}</span>
             </span>
           )}
         </button>
@@ -58,12 +63,40 @@ export function ProjectCard({ project, lang, onSelect }: ProjectCardProps) {
             </button>
           </h3>
 
-          <p className="mb-[9px] min-h-[40px] text-[12px] leading-[1.6] text-[#50677e] dark:text-[#c0d0df] line-clamp-2">
+          <p className="mb-[8px] min-h-[40px] text-[12px] leading-[1.6] text-[#50677e] dark:text-[#c0d0df] line-clamp-2">
             {project.purpose ||
               (isAr
                 ? 'مستودع مضاف للمعرض بانتظار التلخيص التفصيلي.'
                 : 'Repository included in portfolio hub.')}
           </p>
+
+          {/* Deployment / Mobile App Indicator */}
+          {liveUrl ? (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              title={liveUrl}
+              className="mb-[8px] flex items-center gap-1.5 truncate font-mono text-[11px] font-medium text-[#087cf0] hover:underline dark:text-[#38bdf8]"
+            >
+              <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span className="truncate">{hostLabel}</span>
+            </a>
+          ) : (
+            <div className="mb-[8px] flex items-center gap-1.5 truncate text-[11px] font-medium text-[#50677e] dark:text-[#9bd4f5]">
+              <Smartphone className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              <span className="truncate">
+                {repoUrl
+                  ? isAr
+                    ? 'تطبيق هاتف · مستودع GitHub'
+                    : 'Mobile App · GitHub Repo'
+                  : isAr
+                    ? 'تطبيق هاتف · مشروع مستقل'
+                    : 'Mobile App · Standalone'}
+              </span>
+            </div>
+          )}
 
           {/* Pill Tag Chips */}
           <div className="mb-[9px] flex min-h-[24px] flex-wrap gap-[5px]">

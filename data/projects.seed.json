@@ -1,7 +1,99 @@
 {
-  "updated": "2026-12-05T17:40:00.000Z",
-  "pendingCount": 4,
+  "updated": "2026-12-11T06:33:36.576Z",
+  "pendingCount": 0,
   "projects": [
+    {
+      "id": "gh-station-",
+      "slug": "station-",
+      "source": "github",
+      "title": "محطة فارنهولت — التوأم الرقمي 3D",
+      "purpose": "توأم رقمي ثلاثي الأبعاد لمحطة معالجة ومصفاة فارنهولت بوضع التجول الحر ورسومات P&ID وتطبيق ويب قابل للتثبيت.",
+      "usage": "استكشاف وحدات المحطة وأبراج الفصل والأنابيب في بيئة 3D تفاعلية مع استعراض مخططات P&ID.",
+      "benefits": "تدريب المهندسين والمشغلين على مكونات المحطة وتدفق العمليات عبر المتصفح والهاتف.",
+      "features": [
+        "نموذج ثلاثي الأبعاد لمصفاة ومحطة معالجة بوضع التجول",
+        "مخططات P&ID تفاعلية مدمجة لمتابعة الخطوط والمعدات",
+        "دعم PWA للعمل السريع عبر المتصفح والأجهزة المحمولة"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "P&ID",
+        "PWA"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-10T07:20:35Z",
+      "repoUrl": "https://github.com/alaamohammed864/station-",
+      "liveUrl": "https://station-ivory.vercel.app",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/station-ivory",
+      "imageUrl": "/src/assets/images/station_varnholt_twin_1796970777533.jpg",
+      "visualSpec": {
+        "motif": "refinery-pid",
+        "accentHex": "#08BAF4",
+        "secondaryHex": "#10B981",
+        "modules": [
+          "index.html",
+          "pid.html"
+        ],
+        "seed": 819
+      },
+      "summarizedAt": "2026-12-11T06:33:36.576Z",
+      "tags": [
+        "Digital Twin",
+        "Three.js",
+        "P&ID",
+        "Vercel"
+      ]
+    },
+    {
+      "id": "gh-rigmaster-ops",
+      "slug": "rigmaster-ops",
+      "source": "github",
+      "title": "مركز سلامة عمليات الرفع — RigMaster Ops",
+      "purpose": "منصة هندسية عربية ثلاثية الأبعاد (Three.js) لإدارة وسلامة عمليات الرفع الثقيل والرافعات الصناعية وحسابات التحميل.",
+      "usage": "تخطيط عمليات الرفع، فحص أوزان الأحمال ونسب الأمان للرافعات، ومراجعة مخاطر الرفع الميداني بصرياً.",
+      "benefits": "رفع مستوى الأمان التشغيلي في مواقع النفط والإنشاءات عبر محاكاة فورية لحالات الرفع.",
+      "features": [
+        "مشهد تفاعلي ثلاثي الأبعاد لعمليات الرفع والرافعات بـ Three.js",
+        "واجهة عربية متكاملة RTL لمتطلبات السلامة LHSMS",
+        "تحليل أوزان الأحمال ومؤشرات الاستقرار والسلامة الميدانية"
+      ],
+      "tech": [
+        "HTML5",
+        "Three.js",
+        "LHSMS",
+        "TypeScript"
+      ],
+      "category": "محاكاة هندسية",
+      "status": "منشور",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-10T13:15:25Z",
+      "repoUrl": "https://github.com/alaamohammed864/rigmaster-ops",
+      "liveUrl": "https://rigmaster-ops.vercel.app",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/rigmaster-ops",
+      "imageUrl": "/src/assets/images/rigmaster_ops_hoisting_1796970777831.jpg",
+      "visualSpec": {
+        "motif": "crane-lifting",
+        "accentHex": "#F0A500",
+        "secondaryHex": "#38BDF8",
+        "modules": [
+          "Three.js",
+          "LHSMS"
+        ],
+        "seed": 804
+      },
+      "summarizedAt": "2026-12-11T06:33:36.576Z",
+      "tags": [
+        "Three.js",
+        "Lifting",
+        "Safety",
+        "Vercel"
+      ]
+    },
     {
       "id": "gh-1484810756",
       "slug": "refinery-v3",
@@ -143,7 +235,7 @@
         "AI Tutor"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "Kotlin",
       "stars": 0,
       "pushedAt": "2026-12-03T15:19:12Z",
@@ -183,7 +275,7 @@
         "Backend"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "Kotlin",
       "stars": 0,
       "pushedAt": "2026-12-03T07:58:27Z",
@@ -223,7 +315,7 @@
         "GLB"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "Kotlin",
       "stars": 0,
       "pushedAt": "2026-11-29T17:32:54Z",
@@ -262,7 +354,7 @@
         "Gradle"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "Kotlin",
       "stars": 0,
       "pushedAt": "2026-11-26T08:26:02Z",
@@ -301,7 +393,7 @@
         "Gradle"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-11-24T12:47:50Z",
@@ -421,7 +513,7 @@
         "HSE"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-11-20T11:15:42Z",
@@ -460,7 +552,7 @@
         "CAD"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "غير محدد",
       "stars": 0,
       "pushedAt": "2026-11-20T03:16:20Z",
@@ -500,7 +592,7 @@
         "3D"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-11-18T13:51:31Z",
@@ -535,7 +627,7 @@
         "Markdown"
       ],
       "category": "تجريبي",
-      "status": "مستودع",
+      "status": "تطبيق هاتف",
       "language": "غير محدد",
       "stars": 0,
       "pushedAt": "2026-11-17T14:04:24Z",
@@ -574,7 +666,7 @@
         "Offline"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-11-07T13:53:38Z",
@@ -613,12 +705,12 @@
         "Canvas"
       ],
       "category": "تجريبي",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-11-01T17:56:54Z",
       "repoUrl": "https://github.com/alaamohammed864/Came-partial",
-      "liveUrl": "",
+      "liveUrl": "https://alaamohammed864.github.io/Came-partial/",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
       "vercelProjectUrl": "",
       "visualSpec": {
@@ -653,12 +745,12 @@
         "P&ID"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-11-01T11:37:14Z",
       "repoUrl": "https://github.com/alaamohammed864/production-pid-3d-guide",
-      "liveUrl": "",
+      "liveUrl": "https://alaamohammed864.github.io/production-pid-3d-guide/",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
       "vercelProjectUrl": "",
       "visualSpec": {
@@ -813,7 +905,7 @@
         "Chemistry"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-09-09T05:50:27Z",
@@ -973,7 +1065,7 @@
         "PTW"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-08-27T16:23:44Z",
@@ -1012,14 +1104,14 @@
         "Vite"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "منشور",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-08-27T10:02:58Z",
       "repoUrl": "https://github.com/alaamohammed864/permit-to-work-",
-      "liveUrl": "",
+      "liveUrl": "https://permit-to-work-2026-8-27.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/permit-to-work-2026-8-27",
       "visualSpec": {
         "motif": "hse-ptw-matrix",
         "accentHex": "#34D399",
@@ -1092,7 +1184,7 @@
         "Print"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-08-20T04:14:13Z",
@@ -1280,7 +1372,7 @@
         "3D Concept"
       ],
       "category": "تجريبي",
-      "status": "مستودع",
+      "status": "تطبيق هاتف",
       "language": "غير محدد",
       "stars": 0,
       "pushedAt": "2026-07-18T08:58:07Z",
@@ -1355,7 +1447,7 @@
         "CAD Plugin"
       ],
       "category": "أداة",
-      "status": "مستودع",
+      "status": "تطبيق هاتف",
       "language": "غير محدد",
       "stars": 0,
       "pushedAt": "2026-06-06T06:20:49Z",
@@ -1393,14 +1485,14 @@
         "React"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "منشور",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-05-28T06:04:04Z",
       "repoUrl": "https://github.com/alaamohammed864/pipe-vision-quest",
-      "liveUrl": "",
+      "liveUrl": "https://pipe-vision-quest.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/pipe-vision-quest",
       "visualSpec": {
         "motif": "reactor-pid",
         "accentHex": "#22D3EE",
@@ -1471,7 +1563,7 @@
         "HealthTech"
       ],
       "category": "تعليم",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-05-05T07:48:23Z",
@@ -1590,7 +1682,7 @@
         "3D Viewer"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-04-18T17:09:09Z",
@@ -1630,7 +1722,7 @@
         "Rigging"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-04-15T10:45:29Z",
@@ -1710,14 +1802,14 @@
         "Single-File"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-04-14T10:26:11Z",
       "repoUrl": "https://github.com/alaamohammed864/VNEW14-4-2026",
-      "liveUrl": "",
+      "liveUrl": "https://html14-4-2026.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/html14-4-2026",
       "visualSpec": {
         "motif": "cad-fea-mesh",
         "accentHex": "#38BDF8",
@@ -1749,14 +1841,14 @@
         "CAD/CAM"
       ],
       "category": "تجريبي",
-      "status": "نشط",
+      "status": "منشور",
       "language": "JavaScript",
       "stars": 0,
       "pushedAt": "2026-04-14T09:16:33Z",
       "repoUrl": "https://github.com/alaamohammed864/NEW14-4-2024",
-      "liveUrl": "",
+      "liveUrl": "https://my-html-puce.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/my-html-puce",
       "visualSpec": {
         "motif": "cad-fea-mesh",
         "accentHex": "#818CF8",
@@ -1788,7 +1880,7 @@
         "AI Extension"
       ],
       "category": "أداة",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-04-11T16:09:05Z",
@@ -1827,7 +1919,7 @@
         "Sitemap"
       ],
       "category": "موقع",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-04-11T16:06:43Z",
@@ -1867,14 +1959,14 @@
         "POS"
       ],
       "category": "موقع",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-29T16:48:10Z",
       "repoUrl": "https://github.com/alaamohammed864/myweb",
-      "liveUrl": "",
+      "liveUrl": "https://myweb-red-theta.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/myweb-red-theta",
       "visualSpec": {
         "motif": "code-architecture",
         "accentHex": "#22D3EE",
@@ -1906,7 +1998,7 @@
         "VitalWatch"
       ],
       "category": "تجريبي",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-18T10:57:20Z",
@@ -1946,7 +2038,7 @@
         "Tailwind"
       ],
       "category": "تجريبي",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-03-18T10:49:43Z",
@@ -1986,7 +2078,7 @@
         "Training"
       ],
       "category": "موقع",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-16T20:21:08Z",
@@ -2025,14 +2117,14 @@
         "Oil & Gas"
       ],
       "category": "موقع",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-16T19:10:10Z",
       "repoUrl": "https://github.com/alaamohammed864/oil-center",
-      "liveUrl": "",
+      "liveUrl": "https://oil-center-snowy.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/oil-center-snowy",
       "visualSpec": {
         "motif": "refinery-pid",
         "accentHex": "#F59E0B",
@@ -2065,7 +2157,7 @@
         "Hand Tracking"
       ],
       "category": "محاكاة هندسية",
-      "status": "نشط",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-16T12:31:42Z",
@@ -2105,14 +2197,14 @@
         "GIS"
       ],
       "category": "موقع",
-      "status": "نشط",
+      "status": "منشور",
       "language": "HTML",
       "stars": 0,
       "pushedAt": "2026-03-16T11:17:13Z",
       "repoUrl": "https://github.com/alaamohammed864/my-portfolio",
-      "liveUrl": "",
+      "liveUrl": "https://my-portfolio-eight-bice-68.vercel.app",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
-      "vercelProjectUrl": "",
+      "vercelProjectUrl": "https://vercel.com/alaamohammed864s-projects/my-portfolio-eight-bice-68",
       "visualSpec": {
         "motif": "tactical-globe",
         "accentHex": "#22D3EE",
@@ -2145,12 +2237,12 @@
         "Multiphysics"
       ],
       "category": "محاكاة هندسية",
-      "status": "منشور",
+      "status": "تطبيق هاتف",
       "language": "HTML",
       "stars": 1,
       "pushedAt": "2026-03-14T10:19:47Z",
       "repoUrl": "https://github.com/alaamohammed864/axiom-pro",
-      "liveUrl": "https://www.instagram.com/alaamohammmadsalih/",
+      "liveUrl": "",
       "summarizedAt": "2026-12-05T17:40:00.000Z",
       "vercelProjectUrl": "",
       "visualSpec": {

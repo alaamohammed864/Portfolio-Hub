@@ -43,6 +43,47 @@ export function getVercelProjectLink(project: PortfolioProject): string {
   return '';
 }
 
+export type ProjectDeploymentKind = 'vercel' | 'web' | 'mobile';
+
+export interface ProjectDeploymentInfo {
+  kind: ProjectDeploymentKind;
+  liveUrl: string;
+  vercelUrl: string;
+  repoUrl: string;
+  hostLabel: string;
+}
+
+/**
+ * Classify a project as a Vercel deployment, other live web deployment, or mobile app.
+ */
+export function getProjectDeploymentInfo(project: PortfolioProject): ProjectDeploymentInfo {
+  const liveUrl = getSafeExternalUrl(project.liveUrl);
+  const vercelUrl = getVercelProjectLink(project);
+  const repoUrl = getSafeExternalUrl(project.repoUrl);
+
+  let hostLabel = '';
+  if (liveUrl) {
+    try {
+      hostLabel = new URL(liveUrl).hostname.replace(/^www\./i, '');
+    } catch {
+      hostLabel = '';
+    }
+  }
+
+  const isVercel = Boolean(
+    liveUrl && (hostLabel.toLowerCase().endsWith('.vercel.app') || Boolean(vercelUrl))
+  );
+  const kind: ProjectDeploymentKind = isVercel ? 'vercel' : liveUrl ? 'web' : 'mobile';
+
+  return {
+    kind,
+    liveUrl,
+    vercelUrl,
+    repoUrl,
+    hostLabel,
+  };
+}
+
 /**
  * Compute portfolio-wide statistics from the loaded project list.
  */

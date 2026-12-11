@@ -101,21 +101,48 @@ export function enrichProjectsWithSeed(
     }
   }
 
-  return projects.map((proj) => {
+  const seenSlugs = new Set<string>();
+  const enriched = projects.map((proj) => {
     const cleanProj = sanitizeLoadedProject(proj);
-    const seedMatch = cleanProj.slug ? seedBySlug.get(cleanProj.slug.toLowerCase()) : undefined;
+    const slugKey = (cleanProj.slug || '').toLowerCase();
+    if (slugKey) seenSlugs.add(slugKey);
+
+    const seedMatch = slugKey ? seedBySlug.get(slugKey) : undefined;
     if (!seedMatch) return cleanProj;
 
     const shouldUseSeedImage =
       Boolean(seedMatch.imageUrl) &&
       (!cleanProj.imageUrl || cleanProj.imageUrl.startsWith('/api/cover?'));
 
+    const cleanLiveUrl =
+      cleanProj.liveUrl && !cleanProj.liveUrl.includes('instagram.com')
+        ? cleanProj.liveUrl
+        : seedMatch.liveUrl || '';
+    const nextVercelUrl = cleanProj.vercelProjectUrl || seedMatch.vercelProjectUrl || '';
+    const nextRepoUrl = cleanProj.repoUrl || seedMatch.repoUrl;
+    const nextStatus = cleanLiveUrl ? 'منشور' : seedMatch.status || cleanProj.status;
+
     return {
       ...cleanProj,
+      repoUrl: nextRepoUrl,
+      liveUrl: cleanLiveUrl,
+      ...(nextVercelUrl ? { vercelProjectUrl: nextVercelUrl } : {}),
+      status: nextStatus,
       ...(shouldUseSeedImage ? { imageUrl: seedMatch.imageUrl } : {}),
       ...(!cleanProj.visualSpec && seedMatch.visualSpec ? { visualSpec: seedMatch.visualSpec } : {}),
     };
   });
+
+  // Append newly added seed repositories (e.g. rigmaster-ops, station-) not yet in older Blob snapshot
+  const missingFromLoaded: ProjectRecord[] = [];
+  for (const seedProj of seedProjects) {
+    const slugKey = (seedProj.slug || '').toLowerCase();
+    if (slugKey && !seenSlugs.has(slugKey)) {
+      missingFromLoaded.push(sanitizeLoadedProject(seedProj));
+    }
+  }
+
+  return [...missingFromLoaded, ...enriched];
 }
 
 /**
@@ -308,7 +335,7 @@ export function mergeManualProjects(
         features: [],
         tech: tags.length > 0 ? tags : slug.includes('zme') ? ['3D Twin', 'هندسة'] : ['نمذجة', 'هندسة'],
         category: category || (slug.includes('zme') || slug.includes('yamamah') ? 'محاكاة هندسية' : ''),
-        status: liveUrl ? 'منشور' : 'مشروع يدوي',
+        status: liveUrl ? 'منشور' : 'تطبيق هاتف',
         language: 'غير محدد',
         stars: 0,
         pushedAt: null,

@@ -1,7 +1,7 @@
 import { Plus, X, Zap } from 'lucide-react';
 import { useState } from 'react';
 import type { PortfolioProject, UiLanguage } from '../types/portfolio';
-import { formatDisplayDate, getSafeExternalUrl } from '../utils/portfolio';
+import { formatDisplayDate, getProjectDeploymentInfo } from '../utils/portfolio';
 import { ProjectVisual } from './ProjectVisual';
 
 interface LatestShowcaseProps {
@@ -67,7 +67,20 @@ export function LatestShowcase({
 
       <div className="divide-y divide-slate-200 dark:divide-[#1a3b58]">
         {projects.map((proj) => {
-          const isLive = Boolean(getSafeExternalUrl(proj.liveUrl));
+          const { kind } = getProjectDeploymentInfo(proj);
+          const statusNote =
+            kind === 'vercel'
+              ? isAr
+                ? 'منشور على Vercel'
+                : 'Published on Vercel'
+              : kind === 'web'
+                ? isAr
+                  ? 'منشور على الويب'
+                  : 'Published on Web'
+                : isAr
+                  ? 'تطبيق هاتف · GitHub'
+                  : 'Mobile App · GitHub';
+
           return (
             <div key={proj.id} className="flex items-center gap-[10px] py-[11px]">
               <button
@@ -81,13 +94,7 @@ export function LatestShowcase({
 
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] text-[#5d7288] dark:text-[#9eb2c7]">
-                  {isLive
-                    ? isAr
-                      ? 'تم نشر وتحديث مشروع'
-                      : 'Published & updated'
-                    : isAr
-                      ? 'تحديث المستودع'
-                      : 'Repository updated'}
+                  {statusNote}
                 </p>
                 <b className="mt-0.5 block truncate text-[12px] font-bold text-[#10243a] dark:text-[#f4f8ff]">
                   {proj.title}
