@@ -133,7 +133,24 @@ test('every seed project has a unique existing raster image asset and repo URL',
   assert.equal(bySlug.get('station-')?.liveUrl, 'https://station-ivory.vercel.app/');
   assert.equal(bySlug.get('cardstudio-web-professional2026')?.liveUrl, 'https://card-studio-web-professional2026.vercel.app/');
   assert.equal(bySlug.get('cardstudio-web-professional2026')?.status, 'منشور');
+  assert.equal(bySlug.get('zme')?.liveUrl, 'https://zme-7snv.vercel.app/');
+  assert.equal(bySlug.get('zme')?.status, 'منشور');
+  assert.equal(bySlug.get('apex-hse-enterprise---iso-45001-platform')?.liveUrl, 'https://apex-hse-enterprise-iso-45001-platf.vercel.app/');
+  assert.equal(bySlug.get('complete_pump')?.liveUrl, 'https://complete-pump.vercel.app/');
+  assert.equal(bySlug.get('civil-and-mechanical-3d')?.liveUrl, 'https://civil-and-mechanical-3-d.vercel.app/');
+  assert.equal(bySlug.get('chem-lab')?.liveUrl, 'https://chem-lab-kappa-one.vercel.app/');
+  assert.equal(bySlug.get('pwt-28-8-2026-eng-alaa-mohammed')?.liveUrl, 'https://pwt-28-8-2026-eng-alaa-mohammed.vercel.app/');
+  assert.equal(bySlug.get('football2026')?.liveUrl, 'https://football2026-iota.vercel.app/');
+  assert.equal(bySlug.get('pwt')?.liveUrl, 'https://pwt-six.vercel.app/');
   assert.equal(bySlug.get('new-app-x-ray')?.status, 'تطبيق هاتف');
+
+  const rawManual = fs.readFileSync(path.resolve(process.cwd(), 'data', 'manual-projects.json'), 'utf8');
+  const mergedWithSeed = mergeManualProjects(seed.projects, JSON.parse(rawManual));
+  const zmeCards = mergedWithSeed.filter((p) => p.slug.toLowerCase().includes('zme') || p.title.toLowerCase().includes('zme'));
+  assert.equal(zmeCards.length, 1);
+  assert.equal(zmeCards[0].liveUrl, 'https://zme-7snv.vercel.app/');
+  assert.equal(zmeCards[0].repoUrl, 'https://github.com/alaamohammed864/ZME');
+  assert.equal(zmeCards[0].vercelProjectUrl, 'https://vercel.com/alaamohammed864s-projects/zme-7snv');
 
   const seen = new Set<string>();
   for (const proj of seed.projects) {

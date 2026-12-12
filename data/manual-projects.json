@@ -146,12 +146,12 @@
     "tags": ["PIDO", "ANSYS optiSLang", "P&ID"]
   },
   {
-    "title": "3d zme",
-    "purpose": "",
-    "category": "",
-    "live": "",
-    "repo": "",
-    "tags": []
+    "title": "3D ZME — التوأم الرقمي لمحطة ZME + GPS",
+    "purpose": "نموذج ثلاثي الأبعاد وتوأم رقمي متكامل لمحطة ZME وإحداثيات الموقع يعمل عبر الويب ودون إنترنت.",
+    "category": "محاكاة هندسية",
+    "live": "https://zme-7snv.vercel.app",
+    "repo": "https://github.com/alaamohammed864/ZME",
+    "tags": ["3d-zme", "ZME", "3D Twin", "GPS", "هندسة"]
   },
   {
     "title": "yamamah station",

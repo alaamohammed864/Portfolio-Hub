@@ -1,4 +1,4 @@
-import { Box, Briefcase, Code2, ExternalLink, Mail, Rocket, Triangle, Video } from 'lucide-react';
+import { BookOpen, Box, Briefcase, Code2, ExternalLink, Mail, Rocket, Send, Triangle, Video } from 'lucide-react';
 import type { UiLanguage } from '../types/portfolio';
 import { VERCEL_PROJECTS_DASHBOARD } from '../utils/portfolio';
 
@@ -79,6 +79,26 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
                   <Briefcase className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
                   <span>LinkedIn</span>
                 </a>
+
+                <a
+                  href="https://t.me/a19952alaa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                >
+                  <Send className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
+                  <span>Telegram</span>
+                </a>
+
+                <a
+                  href="https://ala5684.blogspot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[25px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#f1f7ff] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-[#34d399]" aria-hidden="true" />
+                  <span>{isAr ? 'المدونة الهندسية' : 'Tech Blog'}</span>
+                </a>
               </div>
             </div>
 
@@ -111,8 +131,8 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-[#50677e] dark:text-[#9fb4ca]">
                   {isAr
-                    ? 'تحليل المواد وFEA (ANSYS / SolidWorks / AutoCAD) وتطبيقات الأندرويد.'
-                    : 'Material forensics, FEA/CAD modeling, and offline Android apps.'}
+                    ? '54+ نموذج SketchUp 3D وتحليل FEA (ANSYS / SolidWorks / AutoCAD) وتطبيقات الأندرويد.'
+                    : '54+ SketchUp 3D models, FEA/CAD modeling (ANSYS / AutoCAD), and offline Android apps.'}
                 </p>
               </div>
             </div>
@@ -200,6 +220,15 @@ export function ContactFooter({ lang, showAbout = true }: ContactFooterProps) {
             className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
           >
             <Briefcase className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="https://t.me/a19952alaa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Telegram"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#10243a] hover:border-[#08baf4] hover:text-[#087cf0] dark:border-[#2c4e6c] dark:bg-[#0a2038] dark:text-[#e2edf8] dark:hover:border-[#08baf4] dark:hover:text-[#08baf4] transition-colors"
+          >
+            <Send className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 

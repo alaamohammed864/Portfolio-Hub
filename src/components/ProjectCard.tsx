@@ -1,4 +1,4 @@
-import { Code2, ExternalLink, Globe, Smartphone, Triangle } from 'lucide-react';
+import { Box, Code2, ExternalLink, Globe, Smartphone, Triangle } from 'lucide-react';
 import type { PortfolioProject, UiLanguage } from '../types/portfolio';
 import { getProjectDeploymentInfo } from '../utils/portfolio';
 import { ProjectVisual } from './ProjectVisual';
@@ -43,6 +43,11 @@ export function ProjectCard({ project, lang, onSelect }: ProjectCardProps) {
               <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>{isAr ? 'مباشر · ويب' : 'Live · Web'}</span>
             </span>
+          ) : !repoUrl && project.source === 'manual' ? (
+            <span className="absolute top-[9px] right-[9px] z-[2] inline-flex items-center gap-1.5 rounded-[20px] border border-[#2d76a8] bg-[#061c34e6] px-2.5 py-[4px] text-[11px] font-semibold text-[#9be4ff]">
+              <Box className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              <span>{isAr ? 'نموذج 3D' : '3D Model'}</span>
+            </span>
           ) : (
             <span className="absolute top-[9px] right-[9px] z-[2] inline-flex items-center gap-1.5 rounded-[20px] border border-[#2d76a8] bg-[#061c34e6] px-2.5 py-[4px] text-[11px] font-semibold text-[#9be4ff]">
               <Smartphone className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
@@ -85,15 +90,19 @@ export function ProjectCard({ project, lang, onSelect }: ProjectCardProps) {
             </a>
           ) : (
             <div className="mb-[8px] flex items-center gap-1.5 truncate text-[11px] font-medium text-[#50677e] dark:text-[#9bd4f5]">
-              <Smartphone className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              {!repoUrl && project.source === 'manual' ? (
+                <Box className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              ) : (
+                <Smartphone className="h-3 w-3 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              )}
               <span className="truncate">
                 {repoUrl
                   ? isAr
                     ? 'تطبيق هاتف · مستودع GitHub'
                     : 'Mobile App · GitHub Repo'
                   : isAr
-                    ? 'تطبيق هاتف · مشروع مستقل'
-                    : 'Mobile App · Standalone'}
+                    ? 'نموذج هندسي 3D · مشروع مستقل'
+                    : '3D Engineering Model · Standalone'}
               </span>
             </div>
           )}

@@ -53,6 +53,16 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function normalizeHomepageUrl(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (!/^https?:\/\//i.test(trimmed) && /^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(trimmed)) {
+    return sanitizeHttpUrl(`https://${trimmed}`);
+  }
+  return sanitizeHttpUrl(trimmed);
+}
+
 /**
  * Fetch wrapper with GitHub rate-limit handling and exponential backoff retries.
  */
@@ -146,7 +156,7 @@ export async function fetchPublicGitHubRepos(
         topics: Array.isArray(item.topics)
           ? item.topics.map((t) => sanitizePlainText(t, 40)).filter(Boolean)
           : [],
-        homepage: sanitizeHttpUrl(item.homepage),
+        homepage: normalizeHomepageUrl(item.homepage),
         htmlUrl: sanitizeHttpUrl(item.html_url) || `https://github.com/${username}/${name}`,
         stars: Number(item.stargazers_count || 0),
         pushedAt: String(item.pushed_at || item.updated_at || new Date().toISOString()),
